@@ -48,7 +48,7 @@ html, body {
     padding: 0;
     width: 100%;
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 body {
@@ -103,6 +103,7 @@ kbd {
 .sidebar {
     width: 272px;
     flex-shrink: 0;
+    align-self: flex-start;
     background: linear-gradient(180deg, var(--emerald-950) 0%, var(--emerald-900) 65%, #0e4a27 100%);
     color: #e6f6ec;
     display: flex;
@@ -110,11 +111,19 @@ kbd {
     position: sticky;
     top: 0;
     height: 100vh;
+    height: 100dvh;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
     z-index: 50;
     box-shadow: 4px 0 24px rgba(6, 40, 20, 0.14);
     transition: transform 0.22s ease;
 }
+.sidebar::-webkit-scrollbar { width: 6px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.22); border-radius: 99px; }
+.sidebar::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.36); }
 
 .sidebar-header {
     display: flex; align-items: center; justify-content: space-between;

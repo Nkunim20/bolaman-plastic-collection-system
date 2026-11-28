@@ -89,7 +89,7 @@ $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/dashboard', PHP_URL_PATH) 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle ?? 'Dashboard') ?> — Bolaman PCMS</title>
-    <link rel="stylesheet" href="/assets/css/app.css?v=5">
+    <link rel="stylesheet" href="/assets/css/app.css?v=6">
 </head>
 <body>
 <div class="app-layout">

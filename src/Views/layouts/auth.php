@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle ?? 'Bolaman Plastic Collection Management System') ?></title>
-    <link rel="stylesheet" href="/assets/css/app.css?v=4">
+    <link rel="stylesheet" href="/assets/css/app.css?v=6">
 </head>
 <body class="auth-body">
     <div class="auth-split">
