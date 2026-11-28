@@ -1,0 +1,13 @@
+# Environment secrets (commit .env.example instead)
+.env
+
+# Generated SQL database backups
+database/backups/*.sql
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

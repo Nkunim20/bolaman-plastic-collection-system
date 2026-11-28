@@ -1,0 +1,281 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1620 1080" width="1620" height="1080" style="background:#ffffff;font-family:Segoe UI, Inter, Arial, sans-serif">
+
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#145a32"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+  </marker>
+  <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+    <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#062814" flood-opacity="0.08"/>
+  </filter>
+</defs>
+
+<rect x="0" y="0" width="1620" height="1080" fill="#ffffff"/>
+<rect x="24" y="18" width="1572" height="58" rx="10" fill="#0b3d20"/>
+<text x="44" y="45" fill="#ffffff" font-size="20" font-weight="800">6. Entity Relationship Diagram (ERD — 33-Table Relational Schema)</text>
+<text x="44" y="65" fill="#b8ebd0" font-size="12.5" font-weight="500">Grouped into 4 Clean Architectural Domains with Orthogonal Connectors &amp; Zero Clutter</text>
+<rect x="24" y="92" width="1572" height="218" rx="11" fill="#f6fbf8" stroke="#dce6e0"/>
+<text x="40" y="111" fill="#4c6356" font-size="11" font-weight="800" letter-spacing="0.5">DOMAIN 1: IDENTITY, ROLES &amp; FACILITY PROFILES</text>
+<rect x="24" y="325" width="1572" height="220" rx="11" fill="#f5f9fc" stroke="#dce6e0"/>
+<text x="40" y="344" fill="#4c6356" font-size="11" font-weight="800" letter-spacing="0.5">DOMAIN 2: HOUSEHOLD REQUESTS, PICKUPS &amp; VERIFIED AGGREGATION DELIVERIES</text>
+<rect x="24" y="560" width="1572" height="225" rx="11" fill="#fbfaf5" stroke="#dce6e0"/>
+<text x="40" y="579" fill="#4c6356" font-size="11" font-weight="800" letter-spacing="0.5">DOMAIN 3: DUAL HISTORICAL PRICING, COLLECTOR PAYOUTS &amp; INCENTIVES</text>
+<rect x="24" y="800" width="1572" height="248" rx="11" fill="#f8f6fc" stroke="#dce6e0"/>
+<text x="40" y="819" fill="#4c6356" font-size="11" font-weight="800" letter-spacing="0.5">DOMAIN 4: INVENTORY BATCHES, RECYCLING PLANT TRANSFERS &amp; BOLAMAN REVENUE INVOICES</text>
+<rect x="42" y="128" width="175" height="92" rx="7" fill="#ffffff" stroke="#0b3d20" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="42" y="128" width="175" height="25" rx="7" fill="#0b3d20"/>
+<rect x="42" y="143" width="175" height="10" fill="#0b3d20"/>
+<text x="129.5" y="145" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">roles</text>
+<text x="51" y="169" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK role_id</text>
+<text x="51" y="184" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">UK role_name</text>
+<text x="51" y="199" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   display_name</text>
+<rect x="275" y="128" width="200" height="122" rx="7" fill="#ffffff" stroke="#0b3d20" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="275" y="128" width="200" height="25" rx="7" fill="#0b3d20"/>
+<rect x="275" y="143" width="200" height="10" fill="#0b3d20"/>
+<text x="375.0" y="145" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">users</text>
+<text x="284" y="169" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK user_id</text>
+<text x="284" y="184" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK role_id</text>
+<text x="284" y="199" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">UK email / username</text>
+<text x="284" y="214" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   password_hash</text>
+<text x="284" y="229" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   account_status</text>
+<rect x="545" y="128" width="185" height="106" rx="7" fill="#ffffff" stroke="#1e7e45" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="545" y="128" width="185" height="25" rx="7" fill="#1e7e45"/>
+<rect x="545" y="143" width="185" height="10" fill="#1e7e45"/>
+<text x="637.5" y="145" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">households</text>
+<text x="554" y="169" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK household_id</text>
+<text x="554" y="184" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK user_id (UK)</text>
+<text x="554" y="199" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   address, area</text>
+<text x="554" y="214" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   contact_number</text>
+<rect x="790" y="128" width="205" height="106" rx="7" fill="#ffffff" stroke="#1e7e45" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="790" y="128" width="205" height="25" rx="7" fill="#1e7e45"/>
+<rect x="790" y="143" width="205" height="10" fill="#1e7e45"/>
+<text x="892.5" y="145" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">collectors</text>
+<text x="799" y="169" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK collector_id</text>
+<text x="799" y="184" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK user_id (UK)</text>
+<text x="799" y="199" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK default_point_id</text>
+<text x="799" y="214" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   availability_status</text>
+<rect x="1055" y="128" width="215" height="106" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="1055" y="128" width="215" height="25" rx="7" fill="#0369a1"/>
+<rect x="1055" y="143" width="215" height="10" fill="#0369a1"/>
+<text x="1162.5" y="145" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">aggregation_points</text>
+<text x="1064" y="169" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK aggregation_point_id</text>
+<text x="1064" y="184" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">UK point_code</text>
+<text x="1064" y="199" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   name, area</text>
+<text x="1064" y="214" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   status</text>
+<rect x="1335" y="128" width="235" height="106" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="1335" y="128" width="235" height="25" rx="7" fill="#0369a1"/>
+<rect x="1335" y="143" width="235" height="10" fill="#0369a1"/>
+<text x="1452.5" y="145" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">aggregator_point_assign</text>
+<text x="1344" y="169" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK assignment_id</text>
+<text x="1344" y="184" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK aggregator_id</text>
+<text x="1344" y="199" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK aggregation_point_id</text>
+<text x="1344" y="214" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   status (M:N link)</text>
+<rect x="42" y="236" width="175" height="62" rx="7" fill="#ffffff" stroke="#475569" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="42" y="236" width="175" height="25" rx="7" fill="#475569"/>
+<rect x="42" y="251" width="175" height="10" fill="#475569"/>
+<text x="129.5" y="253" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">role_permissions</text>
+<text x="51" y="277" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK/FK role_id</text>
+<text x="51" y="292" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK/FK permission_id</text>
+<polyline points="217,172 275,172" fill="none" stroke="#145a32" stroke-width="1.7"/>
+<text x="224" y="166" fill="#145a32" font-size="10.5" font-weight="800">1</text>
+<text x="248" y="166" fill="#145a32" font-size="10.5" font-weight="800">0..*</text>
+<polyline points="130,220 130,236" fill="none" stroke="#145a32" stroke-width="1.7"/>
+<text x="136" y="232" fill="#145a32" font-size="10.5" font-weight="800">1</text>
+<polyline points="475,168 545,168" fill="none" stroke="#145a32" stroke-width="1.7"/>
+<rect x="479.0" y="144.0" width="62" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="510.0" y="159.0" text-anchor="middle" fill="#145a32" font-size="10" font-weight="600">1:1</text>
+<polyline points="375,250 375,274 892,274 892,234" fill="none" stroke="#145a32" stroke-width="1.7"/>
+<rect x="573.5" y="263.0" width="133" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="640.0" y="278.0" text-anchor="middle" fill="#145a32" font-size="10" font-weight="600">1:1 collector profile</text>
+<polyline points="995,172 1055,172" fill="none" stroke="#145a32" stroke-width="1.7"/>
+<rect x="994.0" y="147.0" width="62" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="1025.0" y="162.0" text-anchor="middle" fill="#145a32" font-size="10" font-weight="600">default</text>
+<text x="1000" y="186" fill="#145a32" font-size="10.5" font-weight="800">0..*</text>
+<text x="1033" y="186" fill="#145a32" font-size="10.5" font-weight="800">0..1</text>
+<polyline points="1270,172 1335,172" fill="none" stroke="#145a32" stroke-width="1.7"/>
+<rect x="1271.0" y="147.0" width="62" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="1302.0" y="162.0" text-anchor="middle" fill="#145a32" font-size="10" font-weight="600">M:N</text>
+<text x="1276" y="186" fill="#145a32" font-size="10.5" font-weight="800">1</text>
+<text x="1308" y="186" fill="#145a32" font-size="10.5" font-weight="800">0..*</text>
+<rect x="42" y="362" width="240" height="124" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="42" y="362" width="240" height="25" rx="7" fill="#0369a1"/>
+<rect x="42" y="377" width="240" height="10" fill="#0369a1"/>
+<text x="162.0" y="379" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">collection_requests</text>
+<text x="51" y="403" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK request_id</text>
+<text x="51" y="418" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">UK request_reference</text>
+<text x="51" y="433" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK household_id</text>
+<text x="51" y="448" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK assigned_collector_id</text>
+<text x="51" y="463" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   request_status</text>
+<rect x="345" y="362" width="235" height="124" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="345" y="362" width="235" height="25" rx="7" fill="#0369a1"/>
+<rect x="345" y="377" width="235" height="10" fill="#0369a1"/>
+<text x="462.5" y="379" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">req_collector_assign</text>
+<text x="354" y="403" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK id</text>
+<text x="354" y="418" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK request_id</text>
+<text x="354" y="433" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK collector_id</text>
+<text x="354" y="448" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   response_status</text>
+<text x="354" y="463" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   response_notes</text>
+<rect x="645" y="362" width="215" height="124" rx="7" fill="#ffffff" stroke="#1e7e45" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="645" y="362" width="215" height="25" rx="7" fill="#1e7e45"/>
+<rect x="645" y="377" width="215" height="10" fill="#1e7e45"/>
+<text x="752.5" y="379" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">collections</text>
+<text x="654" y="403" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK collection_id</text>
+<text x="654" y="418" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">UK collection_reference</text>
+<text x="654" y="433" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK request_id (UK)</text>
+<text x="654" y="448" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK collector_id</text>
+<text x="654" y="463" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   collection_status</text>
+<rect x="925" y="362" width="250" height="124" rx="7" fill="#ffffff" stroke="#1e7e45" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="925" y="362" width="250" height="25" rx="7" fill="#1e7e45"/>
+<rect x="925" y="377" width="250" height="10" fill="#1e7e45"/>
+<text x="1050.0" y="379" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">deliveries</text>
+<text x="934" y="403" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK delivery_id</text>
+<text x="934" y="418" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">UK delivery_reference</text>
+<text x="934" y="433" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK collection_id (null)</text>
+<text x="934" y="448" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK collector_id, point_id</text>
+<text x="934" y="463" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   delivery_status</text>
+<rect x="1245" y="362" width="255" height="124" rx="7" fill="#ffffff" stroke="#145a32" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="1245" y="362" width="255" height="25" rx="7" fill="#145a32"/>
+<rect x="1245" y="377" width="255" height="10" fill="#145a32"/>
+<text x="1372.5" y="379" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">delivery_items</text>
+<text x="1254" y="403" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK delivery_item_id</text>
+<text x="1254" y="418" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK delivery_id</text>
+<text x="1254" y="433" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK category_id, rate_id</text>
+<text x="1254" y="448" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   verified_weight (kg)</text>
+<text x="1254" y="463" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   calculated_value (GHS)</text>
+<polyline points="282,422 345,422" fill="none" stroke="#145a32" stroke-width="1.7"/>
+<rect x="282.0" y="397.0" width="62" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="313.0" y="412.0" text-anchor="middle" fill="#145a32" font-size="10" font-weight="600">1:N</text>
+<polyline points="162,486 162,516 752,516 752,486" fill="none" stroke="#145a32" stroke-width="1.7"/>
+<rect x="407.5" y="505.0" width="105" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="460.0" y="520.0" text-anchor="middle" fill="#145a32" font-size="10" font-weight="600">1:1 pickup (COL)</text>
+<polyline points="860,422 925,422" fill="none" stroke="#145a32" stroke-width="1.7"/>
+<rect x="861.0" y="397.0" width="62" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="892.0" y="412.0" text-anchor="middle" fill="#145a32" font-size="10" font-weight="600">1:N</text>
+<polyline points="1175,422 1245,422" fill="none" stroke="#145a32" stroke-width="1.7"/>
+<rect x="1177.0" y="397.0" width="66" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="1210.0" y="412.0" text-anchor="middle" fill="#145a32" font-size="10" font-weight="600">1:N items</text>
+<polyline points="637,234 637,306 162,306 162,362" fill="none" stroke="#145a32" stroke-width="1.7"/>
+<rect x="346.5" y="295.0" width="77" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="385.0" y="310.0" text-anchor="middle" fill="#145a32" font-size="10" font-weight="600">1:N submits</text>
+<rect x="42" y="598" width="220" height="110" rx="7" fill="#ffffff" stroke="#b45309" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="42" y="598" width="220" height="25" rx="7" fill="#b45309"/>
+<rect x="42" y="613" width="220" height="10" fill="#b45309"/>
+<text x="152.0" y="615" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">incentive_programmes</text>
+<text x="51" y="639" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK programme_id</text>
+<text x="51" y="654" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   programme_name</text>
+<text x="51" y="669" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   reward_type_label</text>
+<text x="51" y="684" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   programme_status</text>
+<rect x="325" y="598" width="235" height="110" rx="7" fill="#ffffff" stroke="#b45309" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="325" y="598" width="235" height="25" rx="7" fill="#b45309"/>
+<rect x="325" y="613" width="235" height="10" fill="#b45309"/>
+<text x="442.5" y="615" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">household_incentives</text>
+<text x="334" y="639" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK incentive_id</text>
+<text x="334" y="654" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK household_id</text>
+<text x="334" y="669" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK programme_id</text>
+<text x="334" y="684" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   approved / issued</text>
+<rect x="635" y="598" width="210" height="110" rx="7" fill="#ffffff" stroke="#145a32" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="635" y="598" width="210" height="25" rx="7" fill="#145a32"/>
+<rect x="635" y="613" width="210" height="10" fill="#145a32"/>
+<text x="740.0" y="615" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">plastic_categories</text>
+<text x="644" y="639" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK category_id</text>
+<text x="644" y="654" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">UK category_code</text>
+<text x="644" y="669" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   category_name</text>
+<text x="644" y="684" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   unit_of_measurement</text>
+<rect x="905" y="598" width="250" height="124" rx="7" fill="#ffffff" stroke="#145a32" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="905" y="598" width="250" height="25" rx="7" fill="#145a32"/>
+<rect x="905" y="613" width="250" height="10" fill="#145a32"/>
+<text x="1030.0" y="615" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">plastic_rates</text>
+<text x="914" y="639" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK rate_id</text>
+<text x="914" y="654" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK category_id</text>
+<text x="914" y="669" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   rate_type (buy / sale)</text>
+<text x="914" y="684" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   rate_per_unit (GHS)</text>
+<text x="914" y="699" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   effective_from / to</text>
+<rect x="1225" y="598" width="175" height="110" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="1225" y="598" width="175" height="25" rx="7" fill="#0369a1"/>
+<rect x="1225" y="613" width="175" height="10" fill="#0369a1"/>
+<text x="1312.5" y="615" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">payment_deliv_items</text>
+<text x="1234" y="639" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK payment_item_id</text>
+<text x="1234" y="654" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK payment_id</text>
+<text x="1234" y="669" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK delivery_item_id</text>
+<text x="1234" y="684" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   amount_allocated</text>
+<rect x="1430" y="598" width="150" height="124" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="1430" y="598" width="150" height="25" rx="7" fill="#0369a1"/>
+<rect x="1430" y="613" width="150" height="10" fill="#0369a1"/>
+<text x="1505.0" y="615" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">payments</text>
+<text x="1439" y="639" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK payment_id</text>
+<text x="1439" y="654" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">UK payment_ref</text>
+<text x="1439" y="669" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK collector_id</text>
+<text x="1439" y="684" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   amount (GHS)</text>
+<text x="1439" y="699" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   payment_status</text>
+<polyline points="262,652 325,652" fill="none" stroke="#b45309" stroke-width="1.7"/>
+<rect x="262.0" y="627.0" width="62" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="293.0" y="642.0" text-anchor="middle" fill="#b45309" font-size="10" font-weight="600">1:N</text>
+<polyline points="845,652 905,652" fill="none" stroke="#145a32" stroke-width="1.7"/>
+<rect x="844.0" y="627.0" width="62" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="875.0" y="642.0" text-anchor="middle" fill="#145a32" font-size="10" font-weight="600">1:N</text>
+<polyline points="1155,640 1195,640 1195,455 1245,455" fill="none" stroke="#145a32" stroke-width="1.7"/>
+<rect x="1159.0" y="539.0" width="72" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="1195.0" y="554.0" text-anchor="middle" fill="#145a32" font-size="10" font-weight="600">locks rate</text>
+<polyline points="1312,486 1312,598" fill="none" stroke="#0369a1" stroke-width="1.7"/>
+<rect x="1281.0" y="531.0" width="62" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="1312.0" y="546.0" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="600">1:N paid</text>
+<polyline points="1400,652 1430,652" fill="none" stroke="#0369a1" stroke-width="1.7"/>
+<rect x="42" y="842" width="225" height="124" rx="7" fill="#ffffff" stroke="#6d28d9" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="42" y="842" width="225" height="25" rx="7" fill="#6d28d9"/>
+<rect x="42" y="857" width="225" height="10" fill="#6d28d9"/>
+<text x="154.5" y="859" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">inventory_batches</text>
+<text x="51" y="883" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK batch_id</text>
+<text x="51" y="898" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">UK batch_reference</text>
+<text x="51" y="913" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK aggregation_point_id</text>
+<text x="51" y="928" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK category_id</text>
+<text x="51" y="943" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   available_weight</text>
+<rect x="325" y="842" width="225" height="110" rx="7" fill="#ffffff" stroke="#6d28d9" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="325" y="842" width="225" height="25" rx="7" fill="#6d28d9"/>
+<rect x="325" y="857" width="225" height="10" fill="#6d28d9"/>
+<text x="437.5" y="859" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">batch_delivery_items</text>
+<text x="334" y="883" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK id</text>
+<text x="334" y="898" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK batch_id</text>
+<text x="334" y="913" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK delivery_item_id</text>
+<text x="334" y="928" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   quantity_allocated</text>
+<rect x="610" y="842" width="225" height="124" rx="7" fill="#ffffff" stroke="#6d28d9" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="610" y="842" width="225" height="25" rx="7" fill="#6d28d9"/>
+<rect x="610" y="857" width="225" height="10" fill="#6d28d9"/>
+<text x="722.5" y="859" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">transfers</text>
+<text x="619" y="883" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK transfer_id</text>
+<text x="619" y="898" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">UK transfer_reference</text>
+<text x="619" y="913" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK batch_id</text>
+<text x="619" y="928" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK recycling_plant_id</text>
+<text x="619" y="943" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   dispatched_weight</text>
+<rect x="895" y="842" width="230" height="124" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="895" y="842" width="230" height="25" rx="7" fill="#0369a1"/>
+<rect x="895" y="857" width="230" height="10" fill="#0369a1"/>
+<text x="1010.0" y="859" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">transfer_receipts</text>
+<text x="904" y="883" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK receipt_id</text>
+<text x="904" y="898" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">UK receipt_reference</text>
+<text x="904" y="913" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK transfer_id (UK)</text>
+<text x="904" y="928" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   received_weight</text>
+<text x="904" y="943" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   discrepancy_weight</text>
+<rect x="1185" y="842" width="225" height="124" rx="7" fill="#ffffff" stroke="#0b3d20" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="1185" y="842" width="225" height="25" rx="7" fill="#0b3d20"/>
+<rect x="1185" y="857" width="225" height="10" fill="#0b3d20"/>
+<text x="1297.5" y="859" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">plant_invoices</text>
+<text x="1194" y="883" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK invoice_id</text>
+<text x="1194" y="898" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">UK invoice_reference</text>
+<text x="1194" y="913" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK transfer_id, rate_id</text>
+<text x="1194" y="928" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   amount_due / paid</text>
+<text x="1194" y="943" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   invoice_status</text>
+<rect x="1445" y="842" width="138" height="110" rx="7" fill="#ffffff" stroke="#0b3d20" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="1445" y="842" width="138" height="25" rx="7" fill="#0b3d20"/>
+<rect x="1445" y="857" width="138" height="10" fill="#0b3d20"/>
+<text x="1514.0" y="859" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">recycling_plants</text>
+<text x="1454" y="883" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK plant_id</text>
+<text x="1454" y="898" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK user_id</text>
+<text x="1454" y="913" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   plant_name</text>
+<text x="1454" y="928" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   status</text>
+<polyline points="267,896 325,896" fill="none" stroke="#6d28d9" stroke-width="1.7"/>
+<rect x="265.0" y="871.0" width="62" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="296.0" y="886.0" text-anchor="middle" fill="#6d28d9" font-size="10" font-weight="600">1:N</text>
+<polyline points="154,966 154,1006 722,1006 722,966" fill="none" stroke="#6d28d9" stroke-width="1.7"/>
+<rect x="362.0" y="995.0" width="156" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="440.0" y="1010.0" text-anchor="middle" fill="#6d28d9" font-size="10" font-weight="600">1:N dispatched from batch</text>
+<polyline points="835,896 895,896" fill="none" stroke="#0369a1" stroke-width="1.7"/>
+<rect x="834.0" y="871.0" width="62" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="865.0" y="886.0" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="600">1:1</text>
+<polyline points="1125,896 1185,896" fill="none" stroke="#0b3d20" stroke-width="1.7"/>
+<rect x="1124.0" y="871.0" width="62" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="1155.0" y="886.0" text-anchor="middle" fill="#0b3d20" font-size="10" font-weight="600">1:1 INV</text>
+<polyline points="1410,896 1445,896" fill="none" stroke="#0b3d20" stroke-width="1.7"/>
+<rect x="42" y="1020" width="1540" height="22" rx="4" fill="#edf4ef"/>
+<text x="54" y="1035" fill="#3b5245" font-size="11" font-weight="600">Governance &amp; Supporting Tables (also linked to users): payment_disputes · operational_complaints · correction_requests · separation_guidelines · notifications · audit_logs · system_settings · idempotency_tokens · backup_logs (33 tables total)</text>
+</svg>

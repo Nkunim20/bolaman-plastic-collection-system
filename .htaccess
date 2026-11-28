@@ -1,0 +1,10 @@
+Options -Indexes
+RewriteEngine On
+
+# Protect sensitive directories from direct web access
+RewriteRule ^(config|database|src|tests|\.env)(/|$) - [F,L,NC]
+
+# Route all traffic cleanly into public/
+RewriteCond %{REQUEST_URI} !^/[^/]+/public/
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ public/$1 [L]

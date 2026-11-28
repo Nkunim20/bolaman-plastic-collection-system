@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 920" width="1520" height="920" style="background:#ffffff;font-family:Segoe UI, Inter, Arial, sans-serif">
+
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#145a32"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+  </marker>
+  <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+    <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#062814" flood-opacity="0.08"/>
+  </filter>
+</defs>
+
+<rect x="0" y="0" width="1520" height="920" fill="#ffffff"/>
+<rect x="24" y="18" width="1472" height="58" rx="10" fill="#0b3d20"/>
+<text x="44" y="45" fill="#ffffff" font-size="20" font-weight="800">1. Context Diagram (DFD Level 0)</text>
+<text x="44" y="65" fill="#b8ebd0" font-size="12.5" font-weight="500">Bolaman Plastic Collection Management System — System Boundary &amp; All 7 External Entities (Zero Crossings)</text>
+<circle cx="760" cy="495" r="118" fill="#dff7e8" stroke="#0b3d20" stroke-width="3" filter="url(#shadow)"/>
+<circle cx="760" cy="495" r="110" fill="none" stroke="#1e7e45" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="760" y="469" text-anchor="middle" fill="#1e7e45" font-size="16" font-weight="800">0.0</text>
+<text x="760" y="497" text-anchor="middle" fill="#0b3d20" font-size="18" font-weight="800">Bolaman Plastic</text>
+<text x="760" y="519" text-anchor="middle" fill="#0b3d20" font-size="18" font-weight="800">Collection MS</text>
+<text x="760" y="543" text-anchor="middle" fill="#3b5245" font-size="12">(Recyclable Plastics Only)</text>
+<rect x="40" y="138" width="190" height="64" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="135.0" y="165.0" text-anchor="middle" fill="#075985" font-size="14" font-weight="700">Household</text>
+<text x="135.0" y="183.0" text-anchor="middle" fill="#3b5245" font-size="12.5" font-weight="500">External Entity</text>
+<polyline points="230,157 575,157 638,394.0" fill="none" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="265.0" y="133.0" width="274" height="22" rx="5" fill="#f0fbf4" stroke="#a7e3bc" stroke-width="1"/><text x="402.0" y="148.0" text-anchor="middle" fill="#0b3d20" font-size="11" font-weight="600">Registration, Pickup Requests &amp; Complaints</text>
+<polyline points="640,414.0 575,183 232,183" fill="none" stroke="#0369a1" stroke-width="2" marker-end="url(#arr-blue)"/>
+<rect x="268.0" y="186.0" width="268" height="22" rx="5" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1"/><text x="402.0" y="201.0" text-anchor="middle" fill="#075985" font-size="11" font-weight="600">Schedule, Collector Details &amp; Verified kg</text>
+<rect x="40" y="433" width="190" height="64" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="135.0" y="460.0" text-anchor="middle" fill="#075985" font-size="14" font-weight="700">Collector</text>
+<text x="135.0" y="478.0" text-anchor="middle" fill="#3b5245" font-size="12.5" font-weight="500">External Entity</text>
+<polyline points="230,452 575,452 638,476.6" fill="none" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="258.5" y="428.0" width="287" height="22" rx="5" fill="#f0fbf4" stroke="#a7e3bc" stroke-width="1"/><text x="402.0" y="443.0" text-anchor="middle" fill="#0b3d20" font-size="11" font-weight="600">Availability, Accept/Decline &amp; Pickup Status</text>
+<polyline points="640,496.6 575,478 232,478" fill="none" stroke="#0369a1" stroke-width="2" marker-end="url(#arr-blue)"/>
+<rect x="265.0" y="481.0" width="274" height="22" rx="5" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1"/><text x="402.0" y="496.0" text-anchor="middle" fill="#075985" font-size="11" font-weight="600">Auto-Assignments, Approved Rates &amp; Payouts</text>
+<rect x="40" y="728" width="190" height="64" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="135.0" y="755.0" text-anchor="middle" fill="#075985" font-size="14" font-weight="700">Aggregator</text>
+<text x="135.0" y="773.0" text-anchor="middle" fill="#3b5245" font-size="12.5" font-weight="500">External Entity</text>
+<polyline points="230,747 575,747 638,559.2" fill="none" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="271.0" y="723.0" width="262" height="22" rx="5" fill="#f0fbf4" stroke="#a7e3bc" stroke-width="1"/><text x="402.0" y="738.0" text-anchor="middle" fill="#0b3d20" font-size="11" font-weight="600">Classified Weights, Batches &amp; Dispatches</text>
+<polyline points="640,579.2 575,773 232,773" fill="none" stroke="#0369a1" stroke-width="2" marker-end="url(#arr-blue)"/>
+<rect x="255.5" y="776.0" width="293" height="22" rx="5" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1"/><text x="402.0" y="791.0" text-anchor="middle" fill="#075985" font-size="11" font-weight="600">Expected Pickups, Stock &amp; Plant Confirmations</text>
+<rect x="1285" y="118" width="195" height="64" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1382.5" y="145.0" text-anchor="middle" fill="#075985" font-size="14" font-weight="700">Recycling Plant</text>
+<text x="1382.5" y="163.0" text-anchor="middle" fill="#3b5245" font-size="12.5" font-weight="500">External Entity</text>
+<polyline points="880,388.4 945,137 1283,137" fill="none" stroke="#0369a1" stroke-width="2" marker-end="url(#arr-blue)"/>
+<rect x="981.0" y="113.0" width="268" height="22" rx="5" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1"/><text x="1115.0" y="128.0" text-anchor="middle" fill="#075985" font-size="11" font-weight="600">Incoming Transfers &amp; Plant Invoices (GHS)</text>
+<polyline points="1285,163 945,163 882,408.4" fill="none" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="993.5" y="166.0" width="243" height="22" rx="5" fill="#f0fbf4" stroke="#a7e3bc" stroke-width="1"/><text x="1115.0" y="181.0" text-anchor="middle" fill="#0b3d20" font-size="11" font-weight="600">Confirmed Received kg &amp; Discrepancies</text>
+<rect x="1285" y="348" width="195" height="64" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1382.5" y="375.0" text-anchor="middle" fill="#075985" font-size="14" font-weight="700">Finance Staff</text>
+<text x="1382.5" y="393.0" text-anchor="middle" fill="#3b5245" font-size="12.5" font-weight="500">External Entity</text>
+<polyline points="880,452.8 945,367 1283,367" fill="none" stroke="#0369a1" stroke-width="2" marker-end="url(#arr-blue)"/>
+<rect x="981.0" y="343.0" width="268" height="22" rx="5" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1"/><text x="1115.0" y="358.0" text-anchor="middle" fill="#075985" font-size="11" font-weight="600">Verified Unpaid Items &amp; Plant Receivables</text>
+<polyline points="1285,393 945,393 882,472.8" fill="none" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="975.0" y="396.0" width="280" height="22" rx="5" fill="#f0fbf4" stroke="#a7e3bc" stroke-width="1"/><text x="1115.0" y="411.0" text-anchor="middle" fill="#0b3d20" font-size="11" font-weight="600">Collector Payouts &amp; Incoming Plant Payments</text>
+<rect x="1285" y="578" width="195" height="64" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1382.5" y="605.0" text-anchor="middle" fill="#075985" font-size="14" font-weight="700">Head of Operations</text>
+<text x="1382.5" y="623.0" text-anchor="middle" fill="#3b5245" font-size="12.5" font-weight="500">External Entity</text>
+<polyline points="880,517.2 945,597 1283,597" fill="none" stroke="#0369a1" stroke-width="2" marker-end="url(#arr-blue)"/>
+<rect x="975.0" y="573.0" width="280" height="22" rx="5" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1"/><text x="1115.0" y="588.0" text-anchor="middle" fill="#075985" font-size="11" font-weight="600">KPI Dashboards, Discrepancies &amp; Ops Reports</text>
+<polyline points="1285,623 945,623 882,537.2" fill="none" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="975.0" y="626.0" width="280" height="22" rx="5" fill="#f0fbf4" stroke="#a7e3bc" stroke-width="1"/><text x="1115.0" y="641.0" text-anchor="middle" fill="#0b3d20" font-size="11" font-weight="600">Ops Accounts, Rates, Schedules &amp; Incentives</text>
+<rect x="1285" y="793" width="195" height="64" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1382.5" y="820.0" text-anchor="middle" fill="#075985" font-size="14" font-weight="700">System Administrator</text>
+<text x="1382.5" y="838.0" text-anchor="middle" fill="#3b5245" font-size="12.5" font-weight="500">External Entity</text>
+<polyline points="880,577.4 945,812 1283,812" fill="none" stroke="#0369a1" stroke-width="2" marker-end="url(#arr-blue)"/>
+<rect x="987.0" y="788.0" width="256" height="22" rx="5" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1"/><text x="1115.0" y="803.0" text-anchor="middle" fill="#075985" font-size="11" font-weight="600">Audit Logs, System Health &amp; SQL Backups</text>
+<polyline points="1285,838 945,838 882,597.4" fill="none" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="978.0" y="841.0" width="274" height="22" rx="5" fill="#f0fbf4" stroke="#a7e3bc" stroke-width="1"/><text x="1115.0" y="856.0" text-anchor="middle" fill="#0b3d20" font-size="11" font-weight="600">Admin/Ops Accounts, RBAC &amp; System Policies</text>
+<rect x="575" y="852" width="370" height="38" rx="8" fill="#f7faf8" stroke="#dce6e0"/>
+<line x1="595" y1="871" x2="635" y2="871" stroke="#145a32" stroke-width="2.2" marker-end="url(#arr)"/>
+<text x="645" y="875" fill="#0b3d20" font-size="11.5" font-weight="600">Input to System</text>
+<line x1="770" y1="871" x2="810" y2="871" stroke="#0369a1" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+<text x="820" y="875" fill="#075985" font-size="11.5" font-weight="600">Output from System</text>
+</svg>

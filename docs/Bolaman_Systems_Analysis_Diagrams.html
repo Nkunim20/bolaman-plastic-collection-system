@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bolaman PCMS — Systems Analysis &amp; Design Diagrams Pack</title>
+<style>
+  body { font-family: "Segoe UI", Roboto, sans-serif; color: #16241c; background: #f3f7f4; margin: 0; padding: 24px 18px; line-height: 1.5; }
+  .doc-wrap { max-width: 1180px; margin: 0 auto; background: #fff; padding: 32px 38px; border-radius: 14px; box-shadow: 0 8px 28px rgba(6,40,20,0.08); border: 1px solid #d9e5de; }
+  .doc-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 3px solid #145a32; padding-bottom: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+  h1 { margin: 0 0 6px; color: #0b3d20; font-size: 1.7rem; }
+  h2 { color: #0b3d20; background: #e8f5e9; padding: 8px 14px; border-left: 4px solid #1e7e45; border-radius: 6px; font-size: 1.15rem; page-break-after: avoid; }
+  .subtitle { color: #4c6356; margin: 0; font-size: 0.94rem; }
+  .btn { background: #1e7e45; color: #fff; border: 0; padding: 9px 15px; border-radius: 8px; font-weight: 700; cursor: pointer; text-decoration: none; font-size: 0.88rem; display: inline-block; }
+  .btn:hover { background: #145a32; }
+  .diagram-box { background: #fff; border: 1px solid #dce6e0; border-radius: 10px; padding: 10px; margin-bottom: 20px; overflow-x: auto; page-break-inside: avoid; }
+  .diagram-box svg { width: 100%; height: auto; display: block; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .doc-wrap { box-shadow: none; border: 0; padding: 0; max-width: 100%; }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="doc-wrap">
+  <div class="doc-header">
+    <div>
+      <h1>Bolaman Plastic Collection Management System</h1>
+      <p class="subtitle">Clean, Non-Crossing Systems Analysis &amp; Design Diagrams Pack (High-Resolution Vector &amp; PNG)</p>
+    </div>
+    <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="/bolaman/guide/diagrams-zip" class="btn">Download All 6 PNGs (.zip)</a>
+      <button type="button" class="btn" style="background:#145a32" onclick="window.print()">Print / Save PDF</button>
+      <a href="/bolaman/guide/download" class="btn" style="background:#0d9488">Word Guide (.docx)</a>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin:28px 0 10px"><h2 style="margin:0;flex:1">1. Context Diagram (DFD Level 0)</h2><a href="/bolaman/guide/diagram/1_Context_DFD_Level0.png" class="btn no-print" style="margin-left:12px;padding:7px 13px;font-size:0.82rem">Download PNG</a></div><div class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 920" width="1520" height="920" style="background:#ffffff;font-family:Segoe UI, Inter, Arial, sans-serif">
+
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#145a32"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+  </marker>
+  <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+    <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#062814" flood-opacity="0.08"/>
+  </filter>
+</defs>
+
+<rect x="0" y="0" width="1520" height="920" fill="#ffffff"/>
+<rect x="24" y="18" width="1472" height="58" rx="10" fill="#0b3d20"/>
+<text x="44" y="45" fill="#ffffff" font-size="20" font-weight="800">1. Context Diagram (DFD Level 0)</text>
+<text x="44" y="65" fill="#b8ebd0" font-size="12.5" font-weight="500">Bolaman Plastic Collection Management System — System Boundary &amp; All 7 External Entities (Zero Crossings)</text>
+<circle cx="760" cy="495" r="118" fill="#dff7e8" stroke="#0b3d20" stroke-width="3" filter="url(#shadow)"/>
+<circle cx="760" cy="495" r="110" fill="none" stroke="#1e7e45" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="760" y="469" text-anchor="middle" fill="#1e7e45" font-size="16" font-weight="800">0.0</text>
+<text x="760" y="497" text-anchor="middle" fill="#0b3d20" font-size="18" font-weight="800">Bolaman Plastic</text>
+<text x="760" y="519" text-anchor="middle" fill="#0b3d20" font-size="18" font-weight="800">Collection MS</text>
+<text x="760" y="543" text-anchor="middle" fill="#3b5245" font-size="12">(Recyclable Plastics Only)</text>
+<rect x="40" y="138" width="190" height="64" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="135.0" y="165.0" text-anchor="middle" fill="#075985" font-size="14" font-weight="700">Household</text>
+<text x="135.0" y="183.0" text-anchor="middle" fill="#3b5245" font-size="12.5" font-weight="500">External Entity</text>
+<polyline points="230,157 575,157 638,394.0" fill="none" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="265.0" y="133.0" width="274" height="22" rx="5" fill="#f0fbf4" stroke="#a7e3bc" stroke-width="1"/><text x="402.0" y="148.0" text-anchor="middle" fill="#0b3d20" font-size="11" font-weight="600">Registration, Pickup Requests &amp; Complaints</text>
+<polyline points="640,414.0 575,183 232,183" fill="none" stroke="#0369a1" stroke-width="2" marker-end="url(#arr-blue)"/>
+<rect x="268.0" y="186.0" width="268" height="22" rx="5" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1"/><text x="402.0" y="201.0" text-anchor="middle" fill="#075985" font-size="11" font-weight="600">Schedule, Collector Details &amp; Verified kg</text>
+<rect x="40" y="433" width="190" height="64" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="135.0" y="460.0" text-anchor="middle" fill="#075985" font-size="14" font-weight="700">Collector</text>
+<text x="135.0" y="478.0" text-anchor="middle" fill="#3b5245" font-size="12.5" font-weight="500">External Entity</text>
+<polyline points="230,452 575,452 638,476.6" fill="none" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="258.5" y="428.0" width="287" height="22" rx="5" fill="#f0fbf4" stroke="#a7e3bc" stroke-width="1"/><text x="402.0" y="443.0" text-anchor="middle" fill="#0b3d20" font-size="11" font-weight="600">Availability, Accept/Decline &amp; Pickup Status</text>
+<polyline points="640,496.6 575,478 232,478" fill="none" stroke="#0369a1" stroke-width="2" marker-end="url(#arr-blue)"/>
+<rect x="265.0" y="481.0" width="274" height="22" rx="5" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1"/><text x="402.0" y="496.0" text-anchor="middle" fill="#075985" font-size="11" font-weight="600">Auto-Assignments, Approved Rates &amp; Payouts</text>
+<rect x="40" y="728" width="190" height="64" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="135.0" y="755.0" text-anchor="middle" fill="#075985" font-size="14" font-weight="700">Aggregator</text>
+<text x="135.0" y="773.0" text-anchor="middle" fill="#3b5245" font-size="12.5" font-weight="500">External Entity</text>
+<polyline points="230,747 575,747 638,559.2" fill="none" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="271.0" y="723.0" width="262" height="22" rx="5" fill="#f0fbf4" stroke="#a7e3bc" stroke-width="1"/><text x="402.0" y="738.0" text-anchor="middle" fill="#0b3d20" font-size="11" font-weight="600">Classified Weights, Batches &amp; Dispatches</text>
+<polyline points="640,579.2 575,773 232,773" fill="none" stroke="#0369a1" stroke-width="2" marker-end="url(#arr-blue)"/>
+<rect x="255.5" y="776.0" width="293" height="22" rx="5" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1"/><text x="402.0" y="791.0" text-anchor="middle" fill="#075985" font-size="11" font-weight="600">Expected Pickups, Stock &amp; Plant Confirmations</text>
+<rect x="1285" y="118" width="195" height="64" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1382.5" y="145.0" text-anchor="middle" fill="#075985" font-size="14" font-weight="700">Recycling Plant</text>
+<text x="1382.5" y="163.0" text-anchor="middle" fill="#3b5245" font-size="12.5" font-weight="500">External Entity</text>
+<polyline points="880,388.4 945,137 1283,137" fill="none" stroke="#0369a1" stroke-width="2" marker-end="url(#arr-blue)"/>
+<rect x="981.0" y="113.0" width="268" height="22" rx="5" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1"/><text x="1115.0" y="128.0" text-anchor="middle" fill="#075985" font-size="11" font-weight="600">Incoming Transfers &amp; Plant Invoices (GHS)</text>
+<polyline points="1285,163 945,163 882,408.4" fill="none" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="993.5" y="166.0" width="243" height="22" rx="5" fill="#f0fbf4" stroke="#a7e3bc" stroke-width="1"/><text x="1115.0" y="181.0" text-anchor="middle" fill="#0b3d20" font-size="11" font-weight="600">Confirmed Received kg &amp; Discrepancies</text>
+<rect x="1285" y="348" width="195" height="64" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1382.5" y="375.0" text-anchor="middle" fill="#075985" font-size="14" font-weight="700">Finance Staff</text>
+<text x="1382.5" y="393.0" text-anchor="middle" fill="#3b5245" font-size="12.5" font-weight="500">External Entity</text>
+<polyline points="880,452.8 945,367 1283,367" fill="none" stroke="#0369a1" stroke-width="2" marker-end="url(#arr-blue)"/>
+<rect x="981.0" y="343.0" width="268" height="22" rx="5" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1"/><text x="1115.0" y="358.0" text-anchor="middle" fill="#075985" font-size="11" font-weight="600">Verified Unpaid Items &amp; Plant Receivables</text>
+<polyline points="1285,393 945,393 882,472.8" fill="none" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="975.0" y="396.0" width="280" height="22" rx="5" fill="#f0fbf4" stroke="#a7e3bc" stroke-width="1"/><text x="1115.0" y="411.0" text-anchor="middle" fill="#0b3d20" font-size="11" font-weight="600">Collector Payouts &amp; Incoming Plant Payments</text>
+<rect x="1285" y="578" width="195" height="64" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1382.5" y="605.0" text-anchor="middle" fill="#075985" font-size="14" font-weight="700">Head of Operations</text>
+<text x="1382.5" y="623.0" text-anchor="middle" fill="#3b5245" font-size="12.5" font-weight="500">External Entity</text>
+<polyline points="880,517.2 945,597 1283,597" fill="none" stroke="#0369a1" stroke-width="2" marker-end="url(#arr-blue)"/>
+<rect x="975.0" y="573.0" width="280" height="22" rx="5" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1"/><text x="1115.0" y="588.0" text-anchor="middle" fill="#075985" font-size="11" font-weight="600">KPI Dashboards, Discrepancies &amp; Ops Reports</text>
+<polyline points="1285,623 945,623 882,537.2" fill="none" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="975.0" y="626.0" width="280" height="22" rx="5" fill="#f0fbf4" stroke="#a7e3bc" stroke-width="1"/><text x="1115.0" y="641.0" text-anchor="middle" fill="#0b3d20" font-size="11" font-weight="600">Ops Accounts, Rates, Schedules &amp; Incentives</text>
+<rect x="1285" y="793" width="195" height="64" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1382.5" y="820.0" text-anchor="middle" fill="#075985" font-size="14" font-weight="700">System Administrator</text>
+<text x="1382.5" y="838.0" text-anchor="middle" fill="#3b5245" font-size="12.5" font-weight="500">External Entity</text>
+<polyline points="880,577.4 945,812 1283,812" fill="none" stroke="#0369a1" stroke-width="2" marker-end="url(#arr-blue)"/>
+<rect x="987.0" y="788.0" width="256" height="22" rx="5" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1"/><text x="1115.0" y="803.0" text-anchor="middle" fill="#075985" font-size="11" font-weight="600">Audit Logs, System Health &amp; SQL Backups</text>
+<polyline points="1285,838 945,838 882,597.4" fill="none" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="978.0" y="841.0" width="274" height="22" rx="5" fill="#f0fbf4" stroke="#a7e3bc" stroke-width="1"/><text x="1115.0" y="856.0" text-anchor="middle" fill="#0b3d20" font-size="11" font-weight="600">Admin/Ops Accounts, RBAC &amp; System Policies</text>
+<rect x="575" y="852" width="370" height="38" rx="8" fill="#f7faf8" stroke="#dce6e0"/>
+<line x1="595" y1="871" x2="635" y2="871" stroke="#145a32" stroke-width="2.2" marker-end="url(#arr)"/>
+<text x="645" y="875" fill="#0b3d20" font-size="11.5" font-weight="600">Input to System</text>
+<line x1="770" y1="871" x2="810" y2="871" stroke="#0369a1" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+<text x="820" y="875" fill="#075985" font-size="11.5" font-weight="600">Output from System</text>
+</svg></div><div style="display:flex;justify-content:space-between;align-items:center;margin:28px 0 10px"><h2 style="margin:0;flex:1">2. Data Flow Diagram (DFD Level 1)</h2><a href="/bolaman/guide/diagram/2_DFD_Level1.png" class="btn no-print" style="margin-left:12px;padding:7px 13px;font-size:0.82rem">Download PNG</a></div><div class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1580 1020" width="1580" height="1020" style="background:#ffffff;font-family:Segoe UI, Inter, Arial, sans-serif">
+
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#145a32"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+  </marker>
+  <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+    <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#062814" flood-opacity="0.08"/>
+  </filter>
+</defs>
+
+<rect x="0" y="0" width="1580" height="1020" fill="#ffffff"/>
+<rect x="24" y="18" width="1532" height="58" rx="10" fill="#0b3d20"/>
+<text x="44" y="45" fill="#ffffff" font-size="20" font-weight="800">2. Data Flow Diagram (DFD Level 1)</text>
+<text x="44" y="65" fill="#b8ebd0" font-size="12.5" font-weight="500">8 Core Processes &amp; 6 Data Stores — Arranged in 3 Clean Non-Crossing Operational Stages</text>
+<rect x="24" y="95" width="1532" height="275" rx="12" fill="#f6fbf8" stroke="#dce6e0" stroke-width="1.2"/>
+<text x="42" y="117" fill="#4c6356" font-size="11.5" font-weight="800" letter-spacing="0.6">STAGE 1: ONBOARDING, REQUEST INTAKE &amp; HOUSEHOLD PICKUP</text>
+<rect x="24" y="390" width="1532" height="275" rx="12" fill="#f5f9fc" stroke="#dce6e0" stroke-width="1.2"/>
+<text x="42" y="412" fill="#4c6356" font-size="11.5" font-weight="800" letter-spacing="0.6">STAGE 2: HUB WEIGHING, COLLECTOR PAYOUTS &amp; INVENTORY DISPATCH</text>
+<rect x="24" y="685" width="1532" height="290" rx="12" fill="#fbfaf5" stroke="#dce6e0" stroke-width="1.2"/>
+<text x="42" y="707" fill="#4c6356" font-size="11.5" font-weight="800" letter-spacing="0.6">STAGE 3: RECYCLING PLANT RECEIPT, BOLAMAN REVENUE &amp; GOVERNANCE</text>
+<rect x="44" y="155" width="130" height="52" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="109.0" y="184.5" text-anchor="middle" fill="#075985" font-size="13" font-weight="700">Household</text>
+<rect x="1400" y="155" width="134" height="52" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1467.0" y="184.5" text-anchor="middle" fill="#075985" font-size="13" font-weight="700">Collector</text>
+<rect x="240" y="145" width="200" height="72" rx="14" fill="#dff7e8" stroke="#1e7e45" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="340.0" y="176.0" text-anchor="middle" fill="#0b3d20" font-size="13" font-weight="700">1.0 Auth, Accounts</text>
+<text x="340.0" y="193.0" text-anchor="middle" fill="#3b5245" font-size="11.5" font-weight="500">&amp; RBAC Control</text>
+<rect x="230" y="285" width="220" height="44" fill="#fffbeb" stroke="none" filter="url(#shadow)"/><line x1="230" y1="285" x2="450" y2="285" stroke="#b45309" stroke-width="2"/><line x1="230" y1="329" x2="450" y2="329" stroke="#b45309" stroke-width="2"/><line x1="230" y1="285" x2="230" y2="329" stroke="#b45309" stroke-width="2"/><line x1="268" y1="285" x2="268" y2="329" stroke="#d97706" stroke-width="1.4"/><text x="249" y="311.5" text-anchor="middle" fill="#92400e" font-size="12" font-weight="800">D1</text><text x="278" y="311.5" fill="#78350f" font-size="12" font-weight="700">Users, Roles &amp; Profiles</text>
+<rect x="540" y="145" width="235" height="72" rx="14" fill="#dff7e8" stroke="#1e7e45" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="657.5" y="176.0" text-anchor="middle" fill="#0b3d20" font-size="13" font-weight="700">2.0 Collection Request</text>
+<text x="657.5" y="193.0" text-anchor="middle" fill="#3b5245" font-size="11.5" font-weight="500">&amp; Auto-Assignment</text>
+<rect x="540" y="285" width="235" height="44" fill="#fffbeb" stroke="none" filter="url(#shadow)"/><line x1="540" y1="285" x2="775" y2="285" stroke="#b45309" stroke-width="2"/><line x1="540" y1="329" x2="775" y2="329" stroke="#b45309" stroke-width="2"/><line x1="540" y1="285" x2="540" y2="329" stroke="#b45309" stroke-width="2"/><line x1="578" y1="285" x2="578" y2="329" stroke="#d97706" stroke-width="1.4"/><text x="559" y="311.5" text-anchor="middle" fill="#92400e" font-size="12" font-weight="800">D2</text><text x="588" y="311.5" fill="#78350f" font-size="12" font-weight="700">Requests &amp; Collections</text>
+<rect x="920" y="145" width="235" height="72" rx="14" fill="#dff7e8" stroke="#1e7e45" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1037.5" y="176.0" text-anchor="middle" fill="#0b3d20" font-size="13" font-weight="700">3.0 Collector Accept,</text>
+<text x="1037.5" y="193.0" text-anchor="middle" fill="#3b5245" font-size="11.5" font-weight="500">Decline &amp; Pickup</text>
+<line x1="174" y1="181" x2="238" y2="181" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="174.5" y="151.0" width="63" height="22" rx="5" fill="#ffffff" stroke="#cfe3d6" stroke-width="1"/><text x="206.0" y="166.0" text-anchor="middle" fill="#145a32" font-size="10.5" font-weight="600">Register</text>
+<line x1="340" y1="217" x2="340" y2="283" stroke="#b45309" stroke-width="1.8" marker-end="url(#arr-amber)" marker-start="url(#arr-amber)"/>
+<polyline points="109,155 109,126 657,126 657,143" fill="none" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="431.0" y="115.0" width="188" height="22" rx="5" fill="#ffffff" stroke="#cfe3d6" stroke-width="1"/><text x="525.0" y="130.0" text-anchor="middle" fill="#145a32" font-size="11" font-weight="600">Plastic Pickup Request (REQ)</text>
+<polyline points="450,307 492,307 492,188 538,188" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+<rect x="425.5" y="237.0" width="133" height="22" rx="5" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/><text x="492.0" y="252.0" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="600">Available Collectors</text>
+<line x1="657" y1="217" x2="657" y2="283" stroke="#b45309" stroke-width="1.8" marker-end="url(#arr-amber)" marker-start="url(#arr-amber)"/>
+<line x1="775" y1="168" x2="918" y2="168" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="800.0" y="141.0" width="92" height="22" rx="5" fill="#ffffff" stroke="#cfe3d6" stroke-width="1"/><text x="846.0" y="156.0" text-anchor="middle" fill="#145a32" font-size="10.5" font-weight="600">Auto-Assigned</text>
+<line x1="920" y1="196" x2="777" y2="196" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-amber)"/>
+<rect x="782.5" y="203.0" width="127" height="22" rx="5" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/><text x="846.0" y="218.0" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="600">Decline -&gt; Reassign</text>
+<line x1="1400" y1="168" x2="1157" y2="168" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1188.0" y="141.0" width="180" height="22" rx="5" fill="#ffffff" stroke="#cfe3d6" stroke-width="1"/><text x="1278.0" y="156.0" text-anchor="middle" fill="#145a32" font-size="10.5" font-weight="600">Accept / Decline / Collected</text>
+<line x1="1155" y1="196" x2="1398" y2="196" stroke="#0369a1" stroke-width="2" marker-end="url(#arr-blue)"/>
+<rect x="1194.0" y="203.0" width="168" height="22" rx="5" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1"/><text x="1278.0" y="218.0" text-anchor="middle" fill="#075985" font-size="10.5" font-weight="600">Assigned Location &amp; Window</text>
+<polyline points="1037,217 1037,307 777,307" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arr-amber)"/>
+<rect x="856.5" y="296.0" width="127" height="22" rx="5" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/><text x="920.0" y="311.0" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="600">Pickup Record (COL)</text>
+<rect x="44" y="460" width="130" height="52" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="109.0" y="489.5" text-anchor="middle" fill="#075985" font-size="13" font-weight="700">Aggregator</text>
+<rect x="240" y="450" width="235" height="72" rx="14" fill="#dff7e8" stroke="#1e7e45" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="357.5" y="481.0" text-anchor="middle" fill="#0b3d20" font-size="13" font-weight="700">4.0 Hub Classification,</text>
+<text x="357.5" y="498.0" text-anchor="middle" fill="#3b5245" font-size="11.5" font-weight="500">Weighing &amp; Rate Lock</text>
+<rect x="240" y="580" width="235" height="44" fill="#fffbeb" stroke="none" filter="url(#shadow)"/><line x1="240" y1="580" x2="475" y2="580" stroke="#b45309" stroke-width="2"/><line x1="240" y1="624" x2="475" y2="624" stroke="#b45309" stroke-width="2"/><line x1="240" y1="580" x2="240" y2="624" stroke="#b45309" stroke-width="2"/><line x1="278" y1="580" x2="278" y2="624" stroke="#d97706" stroke-width="1.4"/><text x="259" y="606.5" text-anchor="middle" fill="#92400e" font-size="12" font-weight="800">D3</text><text x="288" y="606.5" fill="#78350f" font-size="12" font-weight="700">Rates &amp; Deliveries (DEL)</text>
+<rect x="605" y="450" width="230" height="72" rx="14" fill="#dff7e8" stroke="#1e7e45" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="720.0" y="481.0" text-anchor="middle" fill="#0b3d20" font-size="13" font-weight="700">5.0 Collector Payouts</text>
+<text x="720.0" y="498.0" text-anchor="middle" fill="#3b5245" font-size="11.5" font-weight="500">(Bolaman -&gt; Collector)</text>
+<rect x="605" y="576" width="150" height="48" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="680.0" y="603.5" text-anchor="middle" fill="#075985" font-size="13" font-weight="700">Finance Staff</text>
+<rect x="965" y="450" width="230" height="72" rx="14" fill="#dff7e8" stroke="#1e7e45" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1080.0" y="481.0" text-anchor="middle" fill="#0b3d20" font-size="13" font-weight="700">6.0 Inventory Batching</text>
+<text x="1080.0" y="498.0" text-anchor="middle" fill="#3b5245" font-size="11.5" font-weight="500">&amp; Transfer Dispatch</text>
+<rect x="965" y="580" width="235" height="44" fill="#fffbeb" stroke="none" filter="url(#shadow)"/><line x1="965" y1="580" x2="1200" y2="580" stroke="#b45309" stroke-width="2"/><line x1="965" y1="624" x2="1200" y2="624" stroke="#b45309" stroke-width="2"/><line x1="965" y1="580" x2="965" y2="624" stroke="#b45309" stroke-width="2"/><line x1="1003" y1="580" x2="1003" y2="624" stroke="#d97706" stroke-width="1.4"/><text x="984" y="606.5" text-anchor="middle" fill="#92400e" font-size="12" font-weight="800">D5</text><text x="1013" y="606.5" fill="#78350f" font-size="12" font-weight="700">Batches &amp; Transfers</text>
+<polyline points="590,329 590,418 357,418 357,448" fill="none" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="457.5" y="407.0" width="115" height="22" rx="5" fill="#ffffff" stroke="#cfe3d6" stroke-width="1"/><text x="515.0" y="422.0" text-anchor="middle" fill="#145a32" font-size="10.5" font-weight="600">Collected Pickups</text>
+<line x1="174" y1="486" x2="238" y2="486" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="357" y1="522" x2="357" y2="578" stroke="#b45309" stroke-width="1.8" marker-end="url(#arr-amber)" marker-start="url(#arr-amber)"/>
+<line x1="475" y1="486" x2="603" y2="486" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="479.5" y="458.0" width="121" height="22" rx="5" fill="#ffffff" stroke="#cfe3d6" stroke-width="1"/><text x="540.0" y="473.0" text-anchor="middle" fill="#145a32" font-size="10.5" font-weight="600">Verified GHS Value</text>
+<line x1="680" y1="576" x2="680" y2="524" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/>
+<polyline points="420,450 420,428 1080,428 1080,448" fill="none" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="706.0" y="417.0" width="168" height="22" rx="5" fill="#ffffff" stroke="#cfe3d6" stroke-width="1"/><text x="790.0" y="432.0" text-anchor="middle" fill="#145a32" font-size="10.5" font-weight="600">Verified Stock Weight (kg)</text>
+<line x1="1080" y1="522" x2="1080" y2="578" stroke="#b45309" stroke-width="1.8" marker-end="url(#arr-amber)" marker-start="url(#arr-amber)"/>
+<rect x="44" y="755" width="165" height="52" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="126.5" y="784.5" text-anchor="middle" fill="#075985" font-size="13" font-weight="700">Head of Operations</text>
+<rect x="44" y="845" width="165" height="52" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="126.5" y="874.5" text-anchor="middle" fill="#075985" font-size="13" font-weight="700">System Admin</text>
+<rect x="270" y="770" width="235" height="76" rx="14" fill="#dff7e8" stroke="#1e7e45" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="387.5" y="803.0" text-anchor="middle" fill="#0b3d20" font-size="13" font-weight="700">8.0 Reports, Incentives,</text>
+<text x="387.5" y="820.0" text-anchor="middle" fill="#3b5245" font-size="11.5" font-weight="500">Corrections &amp; Audit</text>
+<rect x="270" y="895" width="235" height="44" fill="#fffbeb" stroke="none" filter="url(#shadow)"/><line x1="270" y1="895" x2="505" y2="895" stroke="#b45309" stroke-width="2"/><line x1="270" y1="939" x2="505" y2="939" stroke="#b45309" stroke-width="2"/><line x1="270" y1="895" x2="270" y2="939" stroke="#b45309" stroke-width="2"/><line x1="308" y1="895" x2="308" y2="939" stroke="#d97706" stroke-width="1.4"/><text x="289" y="921.5" text-anchor="middle" fill="#92400e" font-size="12" font-weight="800">D6</text><text x="318" y="921.5" fill="#78350f" font-size="12" font-weight="700">Audit, Incentives &amp; Config</text>
+<rect x="605" y="785" width="240" height="48" fill="#fffbeb" stroke="none" filter="url(#shadow)"/><line x1="605" y1="785" x2="845" y2="785" stroke="#b45309" stroke-width="2"/><line x1="605" y1="833" x2="845" y2="833" stroke="#b45309" stroke-width="2"/><line x1="605" y1="785" x2="605" y2="833" stroke="#b45309" stroke-width="2"/><line x1="643" y1="785" x2="643" y2="833" stroke="#d97706" stroke-width="1.4"/><text x="624" y="813.5" text-anchor="middle" fill="#92400e" font-size="12" font-weight="800">D4</text><text x="653" y="813.5" fill="#78350f" font-size="12" font-weight="700">Payments &amp; Plant Invoices</text>
+<rect x="965" y="770" width="235" height="76" rx="14" fill="#dff7e8" stroke="#1e7e45" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1082.5" y="803.0" text-anchor="middle" fill="#0b3d20" font-size="13" font-weight="700">7.0 Plant Receipt,</text>
+<text x="1082.5" y="820.0" text-anchor="middle" fill="#3b5245" font-size="11.5" font-weight="500">Discrepancy &amp; Invoicing</text>
+<rect x="1370" y="782" width="164" height="52" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1452.0" y="811.5" text-anchor="middle" fill="#075985" font-size="13" font-weight="700">Recycling Plant</text>
+<polyline points="795,522 795,783" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arr-amber)"/>
+<rect x="722.5" y="644.0" width="145" height="22" rx="5" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/><text x="795.0" y="659.0" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="600">Collector Payout (PAY)</text>
+<polyline points="680,624 680,783" fill="none" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="622.5" y="707.0" width="115" height="22" rx="5" fill="#ffffff" stroke="#cfe3d6" stroke-width="1"/><text x="680.0" y="722.0" text-anchor="middle" fill="#145a32" font-size="10.5" font-weight="600">Record Plant Paid</text>
+<line x1="1080" y1="624" x2="1080" y2="768" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1007.5" y="707.0" width="145" height="22" rx="5" fill="#ffffff" stroke="#cfe3d6" stroke-width="1"/><text x="1080.0" y="722.0" text-anchor="middle" fill="#145a32" font-size="10.5" font-weight="600">Dispatched Batch (TRF)</text>
+<line x1="1200" y1="795" x2="1368" y2="795" stroke="#0369a1" stroke-width="2" marker-end="url(#arr-blue)"/>
+<rect x="1205.5" y="768.0" width="157" height="22" rx="5" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1"/><text x="1284.0" y="783.0" text-anchor="middle" fill="#075985" font-size="10.5" font-weight="600">Transfer &amp; Invoice (INV)</text>
+<line x1="1370" y1="822" x2="1202" y2="822" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1211.5" y="828.0" width="145" height="22" rx="5" fill="#ffffff" stroke="#cfe3d6" stroke-width="1"/><text x="1284.0" y="843.0" text-anchor="middle" fill="#145a32" font-size="10.5" font-weight="600">Confirmed kg &amp; Rejects</text>
+<line x1="965" y1="808" x2="847" y2="808" stroke="#b45309" stroke-width="2" marker-end="url(#arr-amber)"/>
+<rect x="863.0" y="777.0" width="86" height="22" rx="5" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/><text x="906.0" y="792.0" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="600">Auto Invoice</text>
+<line x1="357" y1="624" x2="357" y2="768" stroke="#145a32" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="296.5" y="707.0" width="121" height="22" rx="5" fill="#ffffff" stroke="#cfe3d6" stroke-width="1"/><text x="357.0" y="722.0" text-anchor="middle" fill="#145a32" font-size="10.5" font-weight="600">Deliveries &amp; Rates</text>
+<line x1="605" y1="808" x2="507" y2="808" stroke="#145a32" stroke-width="1.8" marker-end="url(#arr)"/>
+<rect x="513.0" y="777.0" width="86" height="22" rx="5" fill="#ffffff" stroke="#cfe3d6" stroke-width="1"/><text x="556.0" y="792.0" text-anchor="middle" fill="#145a32" font-size="10.5" font-weight="600">P&amp;L / Ledger</text>
+<line x1="387" y1="846" x2="387" y2="893" stroke="#b45309" stroke-width="1.8" marker-end="url(#arr-amber)" marker-start="url(#arr-amber)"/>
+<polyline points="270,792 211,792" fill="none" stroke="#0369a1" stroke-width="2" marker-end="url(#arr-blue)"/>
+<polyline points="270,828 235,828 235,871 211,871" fill="none" stroke="#0369a1" stroke-width="2" marker-end="url(#arr-blue)"/>
+</svg></div><div style="display:flex;justify-content:space-between;align-items:center;margin:28px 0 10px"><h2 style="margin:0;flex:1">3. Use Case Diagram (All 7 Actors)</h2><a href="/bolaman/guide/diagram/3_Use_Case_Diagram.png" class="btn no-print" style="margin-left:12px;padding:7px 13px;font-size:0.82rem">Download PNG</a></div><div class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 1080" width="1520" height="1080" style="background:#ffffff;font-family:Segoe UI, Inter, Arial, sans-serif">
+
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#145a32"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+  </marker>
+  <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+    <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#062814" flood-opacity="0.08"/>
+  </filter>
+</defs>
+
+<rect x="0" y="0" width="1520" height="1080" fill="#ffffff"/>
+<rect x="24" y="18" width="1472" height="58" rx="10" fill="#0b3d20"/>
+<text x="44" y="45" fill="#ffffff" font-size="20" font-weight="800">3. Use Case Diagram (All 7 Actors)</text>
+<text x="44" y="65" fill="#b8ebd0" font-size="12.5" font-weight="500">UML Use Case Boundary — Ordered by Actor Group for Clean, Zero-Crossing Associations</text>
+<rect x="290" y="100" width="940" height="945" rx="16" fill="#f7fbf8" stroke="#145a32" stroke-width="2.5"/>
+<rect x="290" y="100" width="940" height="40" rx="16" fill="#145a32"/>
+<rect x="290" y="122" width="940" height="18" fill="#145a32"/>
+<text x="760" y="126" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">Bolaman Plastic Collection Management System (System Boundary)</text>
+<circle cx="125" cy="218" r="9" fill="#dff7e8" stroke="#0b3d20" stroke-width="2"/><line x1="125" y1="227" x2="125" y2="248" stroke="#0b3d20" stroke-width="2"/><line x1="112" y1="234" x2="138" y2="234" stroke="#0b3d20" stroke-width="2"/><line x1="125" y1="248" x2="114" y2="262" stroke="#0b3d20" stroke-width="2"/><line x1="125" y1="248" x2="136" y2="262" stroke="#0b3d20" stroke-width="2"/><text x="125" y="278" text-anchor="middle" fill="#0b3d20" font-size="12.5" font-weight="800">Household</text>
+<line x1="162" y1="236" x2="345" y2="180" stroke="#145a32" stroke-width="1.6"/>
+<ellipse cx="535" cy="180" rx="190" ry="22" fill="#dff7e8" stroke="#1e7e45" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="535" y="184.5" text-anchor="middle" fill="#0b3d20" font-size="12.5" font-weight="700">Self-Register &amp; Manage Profile</text>
+<line x1="162" y1="236" x2="345" y2="235" stroke="#145a32" stroke-width="1.6"/>
+<ellipse cx="535" cy="235" rx="190" ry="22" fill="#dff7e8" stroke="#1e7e45" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="535" y="239.5" text-anchor="middle" fill="#0b3d20" font-size="12.5" font-weight="700">Submit &amp; Track Plastic Collection Request</text>
+<line x1="162" y1="236" x2="345" y2="290" stroke="#145a32" stroke-width="1.6"/>
+<ellipse cx="535" cy="290" rx="190" ry="22" fill="#dff7e8" stroke="#1e7e45" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="535" y="294.5" text-anchor="middle" fill="#0b3d20" font-size="12.5" font-weight="700">View Separation Guide &amp; Incentive Balance</text>
+<line x1="162" y1="236" x2="345" y2="345" stroke="#145a32" stroke-width="1.6"/>
+<ellipse cx="535" cy="345" rx="190" ry="22" fill="#dff7e8" stroke="#1e7e45" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="535" y="349.5" text-anchor="middle" fill="#0b3d20" font-size="12.5" font-weight="700">Submit Operational Complaint</text>
+<circle cx="125" cy="458" r="9" fill="#dff7e8" stroke="#0b3d20" stroke-width="2"/><line x1="125" y1="467" x2="125" y2="488" stroke="#0b3d20" stroke-width="2"/><line x1="112" y1="474" x2="138" y2="474" stroke="#0b3d20" stroke-width="2"/><line x1="125" y1="488" x2="114" y2="502" stroke="#0b3d20" stroke-width="2"/><line x1="125" y1="488" x2="136" y2="502" stroke="#0b3d20" stroke-width="2"/><text x="125" y="518" text-anchor="middle" fill="#0b3d20" font-size="12.5" font-weight="800">Collector</text>
+<line x1="162" y1="476" x2="345" y2="415" stroke="#145a32" stroke-width="1.6"/>
+<ellipse cx="535" cy="415" rx="190" ry="22" fill="#dff7e8" stroke="#1e7e45" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="535" y="419.5" text-anchor="middle" fill="#0b3d20" font-size="12.5" font-weight="700">Update Availability Status</text>
+<line x1="162" y1="476" x2="345" y2="470" stroke="#145a32" stroke-width="1.6"/>
+<ellipse cx="535" cy="470" rx="190" ry="22" fill="#dff7e8" stroke="#1e7e45" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="535" y="474.5" text-anchor="middle" fill="#0b3d20" font-size="12.5" font-weight="700">Accept or Decline Auto-Assignment</text>
+<line x1="162" y1="476" x2="345" y2="525" stroke="#145a32" stroke-width="1.6"/>
+<ellipse cx="535" cy="525" rx="190" ry="22" fill="#dff7e8" stroke="#1e7e45" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="535" y="529.5" text-anchor="middle" fill="#0b3d20" font-size="12.5" font-weight="700">Update Pickup Progress to Collected</text>
+<line x1="162" y1="476" x2="345" y2="580" stroke="#145a32" stroke-width="1.6"/>
+<ellipse cx="535" cy="580" rx="190" ry="22" fill="#dff7e8" stroke="#1e7e45" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="535" y="584.5" text-anchor="middle" fill="#0b3d20" font-size="12.5" font-weight="700">View Verified Earnings &amp; Raise Dispute</text>
+<circle cx="125" cy="683" r="9" fill="#dff7e8" stroke="#0b3d20" stroke-width="2"/><line x1="125" y1="692" x2="125" y2="713" stroke="#0b3d20" stroke-width="2"/><line x1="112" y1="699" x2="138" y2="699" stroke="#0b3d20" stroke-width="2"/><line x1="125" y1="713" x2="114" y2="727" stroke="#0b3d20" stroke-width="2"/><line x1="125" y1="713" x2="136" y2="727" stroke="#0b3d20" stroke-width="2"/><text x="125" y="743" text-anchor="middle" fill="#0b3d20" font-size="12.5" font-weight="800">Aggregator</text>
+<line x1="162" y1="701" x2="345" y2="650" stroke="#145a32" stroke-width="1.6"/>
+<ellipse cx="535" cy="650" rx="190" ry="22" fill="#dff7e8" stroke="#1e7e45" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="535" y="654.5" text-anchor="middle" fill="#0b3d20" font-size="12.5" font-weight="700">Classify, Weigh &amp; Finalize Delivery</text>
+<line x1="162" y1="701" x2="345" y2="705" stroke="#145a32" stroke-width="1.6"/>
+<ellipse cx="535" cy="705" rx="190" ry="22" fill="#dff7e8" stroke="#1e7e45" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="535" y="709.5" text-anchor="middle" fill="#0b3d20" font-size="12.5" font-weight="700">Request Authorized Weight Correction</text>
+<line x1="162" y1="701" x2="345" y2="760" stroke="#145a32" stroke-width="1.6"/>
+<ellipse cx="535" cy="760" rx="190" ry="22" fill="#dff7e8" stroke="#1e7e45" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="535" y="764.5" text-anchor="middle" fill="#0b3d20" font-size="12.5" font-weight="700">Create Inventory Batch &amp; Dispatch Transfer</text>
+<circle cx="125" cy="878" r="9" fill="#dff7e8" stroke="#0b3d20" stroke-width="2"/><line x1="125" y1="887" x2="125" y2="908" stroke="#0b3d20" stroke-width="2"/><line x1="112" y1="894" x2="138" y2="894" stroke="#0b3d20" stroke-width="2"/><line x1="125" y1="908" x2="114" y2="922" stroke="#0b3d20" stroke-width="2"/><line x1="125" y1="908" x2="136" y2="922" stroke="#0b3d20" stroke-width="2"/><text x="125" y="938" text-anchor="middle" fill="#0b3d20" font-size="12.5" font-weight="800">Recycling Plant</text>
+<line x1="162" y1="896" x2="345" y2="845" stroke="#145a32" stroke-width="1.6"/>
+<ellipse cx="535" cy="845" rx="190" ry="22" fill="#dff7e8" stroke="#1e7e45" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="535" y="849.5" text-anchor="middle" fill="#0b3d20" font-size="12.5" font-weight="700">Confirm Receipt &amp; Record Discrepancy</text>
+<line x1="162" y1="896" x2="345" y2="905" stroke="#145a32" stroke-width="1.6"/>
+<ellipse cx="535" cy="905" rx="190" ry="22" fill="#dff7e8" stroke="#1e7e45" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="535" y="909.5" text-anchor="middle" fill="#0b3d20" font-size="12.5" font-weight="700">View Plant Invoices (Owed to Bolaman)</text>
+<line x1="162" y1="896" x2="345" y2="965" stroke="#145a32" stroke-width="1.6"/>
+<ellipse cx="535" cy="965" rx="190" ry="22" fill="#dff7e8" stroke="#1e7e45" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="535" y="969.5" text-anchor="middle" fill="#0b3d20" font-size="12.5" font-weight="700">Download Transfer Confirmation Slips</text>
+<line x1="760" y1="158" x2="760" y2="1025" stroke="#cfe3d6" stroke-width="1.3" stroke-dasharray="5 5"/>
+<circle cx="1395" cy="268" r="9" fill="#dff7e8" stroke="#0b3d20" stroke-width="2"/><line x1="1395" y1="277" x2="1395" y2="298" stroke="#0b3d20" stroke-width="2"/><line x1="1382" y1="284" x2="1408" y2="284" stroke="#0b3d20" stroke-width="2"/><line x1="1395" y1="298" x2="1384" y2="312" stroke="#0b3d20" stroke-width="2"/><line x1="1395" y1="298" x2="1406" y2="312" stroke="#0b3d20" stroke-width="2"/><text x="1395" y="328" text-anchor="middle" fill="#0b3d20" font-size="12.5" font-weight="800">Finance Staff</text>
+<circle cx="1395" cy="563" r="9" fill="#dff7e8" stroke="#0b3d20" stroke-width="2"/><line x1="1395" y1="572" x2="1395" y2="593" stroke="#0b3d20" stroke-width="2"/><line x1="1382" y1="579" x2="1408" y2="579" stroke="#0b3d20" stroke-width="2"/><line x1="1395" y1="593" x2="1384" y2="607" stroke="#0b3d20" stroke-width="2"/><line x1="1395" y1="593" x2="1406" y2="607" stroke="#0b3d20" stroke-width="2"/><text x="1395" y="623" text-anchor="middle" fill="#0b3d20" font-size="12.5" font-weight="800">Head of Operations</text>
+<circle cx="1395" cy="843" r="9" fill="#dff7e8" stroke="#0b3d20" stroke-width="2"/><line x1="1395" y1="852" x2="1395" y2="873" stroke="#0b3d20" stroke-width="2"/><line x1="1382" y1="859" x2="1408" y2="859" stroke="#0b3d20" stroke-width="2"/><line x1="1395" y1="873" x2="1384" y2="887" stroke="#0b3d20" stroke-width="2"/><line x1="1395" y1="873" x2="1406" y2="887" stroke="#0b3d20" stroke-width="2"/><text x="1395" y="903" text-anchor="middle" fill="#0b3d20" font-size="12.5" font-weight="800">System Administrator</text>
+<ellipse cx="990" cy="205" rx="205" ry="23" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="990" y="209.5" text-anchor="middle" fill="#075985" font-size="12.2" font-weight="700">Record Collector Payouts (Bolaman -&gt; Collector)</text>
+<line x1="1195" y1="205" x2="1353" y2="286" stroke="#0369a1" stroke-width="1.6"/>
+<ellipse cx="990" cy="270" rx="205" ry="23" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="990" y="274.5" text-anchor="middle" fill="#075985" font-size="12.2" font-weight="700">Record Incoming Plant Payments (Plant -&gt; Bolaman)</text>
+<line x1="1195" y1="270" x2="1353" y2="286" stroke="#0369a1" stroke-width="1.6"/>
+<ellipse cx="990" cy="335" rx="205" ry="23" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="990" y="339.5" text-anchor="middle" fill="#075985" font-size="12.2" font-weight="700">Review &amp; Resolve Payment Disputes</text>
+<line x1="1195" y1="335" x2="1353" y2="286" stroke="#0369a1" stroke-width="1.6"/>
+<line x1="1195" y1="335" x2="1353" y2="581" stroke="#0369a1" stroke-width="1.6"/>
+<ellipse cx="990" cy="405" rx="205" ry="23" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="990" y="409.5" text-anchor="middle" fill="#075985" font-size="12.2" font-weight="700">View Financial &amp; Traceability Reports</text>
+<line x1="1195" y1="405" x2="1353" y2="286" stroke="#0369a1" stroke-width="1.6"/>
+<line x1="1195" y1="405" x2="1353" y2="581" stroke="#0369a1" stroke-width="1.6"/>
+<ellipse cx="990" cy="485" rx="205" ry="23" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="990" y="489.5" text-anchor="middle" fill="#075985" font-size="12.2" font-weight="700">Assign Available Collectors, Hubs &amp; Schedules</text>
+<line x1="1195" y1="485" x2="1353" y2="581" stroke="#0369a1" stroke-width="1.6"/>
+<ellipse cx="990" cy="555" rx="205" ry="23" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="990" y="559.5" text-anchor="middle" fill="#075985" font-size="12.2" font-weight="700">Create Operational Staff Accounts</text>
+<line x1="1195" y1="555" x2="1353" y2="581" stroke="#0369a1" stroke-width="1.6"/>
+<ellipse cx="990" cy="625" rx="205" ry="23" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="990" y="629.5" text-anchor="middle" fill="#075985" font-size="12.2" font-weight="700">Publish Collector Purchase &amp; Plant Sale Rates</text>
+<line x1="1195" y1="625" x2="1353" y2="581" stroke="#0369a1" stroke-width="1.6"/>
+<line x1="1195" y1="625" x2="1353" y2="861" stroke="#0369a1" stroke-width="1.6"/>
+<ellipse cx="990" cy="695" rx="205" ry="23" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="990" y="699.5" text-anchor="middle" fill="#075985" font-size="12.2" font-weight="700">Configure Incentives &amp; Approve Corrections</text>
+<line x1="1195" y1="695" x2="1353" y2="581" stroke="#0369a1" stroke-width="1.6"/>
+<line x1="1195" y1="695" x2="1353" y2="861" stroke="#0369a1" stroke-width="1.6"/>
+<ellipse cx="990" cy="765" rx="205" ry="23" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="990" y="769.5" text-anchor="middle" fill="#075985" font-size="12.2" font-weight="700">View Operational &amp; System Audit Logs</text>
+<line x1="1195" y1="765" x2="1353" y2="581" stroke="#0369a1" stroke-width="1.6"/>
+<line x1="1195" y1="765" x2="1353" y2="861" stroke="#0369a1" stroke-width="1.6"/>
+<ellipse cx="990" cy="845" rx="205" ry="23" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="990" y="849.5" text-anchor="middle" fill="#075985" font-size="12.2" font-weight="700">Create Admin &amp; Head of Operations Accounts</text>
+<line x1="1195" y1="845" x2="1353" y2="861" stroke="#0369a1" stroke-width="1.6"/>
+<ellipse cx="990" cy="915" rx="205" ry="23" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="990" y="919.5" text-anchor="middle" fill="#075985" font-size="12.2" font-weight="700">Manage Roles, RBAC &amp; Configurable Policies</text>
+<line x1="1195" y1="915" x2="1353" y2="861" stroke="#0369a1" stroke-width="1.6"/>
+<ellipse cx="990" cy="985" rx="205" ry="23" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.7" filter="url(#shadow)"/>
+<text x="990" y="989.5" text-anchor="middle" fill="#075985" font-size="12.2" font-weight="700">Generate &amp; Download SQL Database Backups</text>
+<line x1="1195" y1="985" x2="1353" y2="861" stroke="#0369a1" stroke-width="1.6"/>
+</svg></div><div style="display:flex;justify-content:space-between;align-items:center;margin:28px 0 10px"><h2 style="margin:0;flex:1">4. End-to-End Sequence Diagram</h2><a href="/bolaman/guide/diagram/4_End_to_End_Sequence_Diagram.png" class="btn no-print" style="margin-left:12px;padding:7px 13px;font-size:0.82rem">Download PNG</a></div><div class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 1080" width="1520" height="1080" style="background:#ffffff;font-family:Segoe UI, Inter, Arial, sans-serif">
+
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#145a32"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+  </marker>
+  <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+    <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#062814" flood-opacity="0.08"/>
+  </filter>
+</defs>
+
+<rect x="0" y="0" width="1520" height="1080" fill="#ffffff"/>
+<rect x="24" y="18" width="1472" height="58" rx="10" fill="#0b3d20"/>
+<text x="44" y="45" fill="#ffffff" font-size="20" font-weight="800">4. End-to-End Sequence Diagram (Plastic &amp; Financial Flows)</text>
+<text x="44" y="65" fill="#b8ebd0" font-size="12.5" font-weight="500">Chronological Interactions Including Collector Accept/Decline, Collector Payout &amp; Recycling Plant Payment to Bolaman</text>
+<line x1="125" y1="158" x2="125" y2="995" stroke="#9ab8a6" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="49" y="105" width="152" height="46" rx="8" fill="#dff7e8" stroke="#145a32" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="125.0" y="131.5" text-anchor="middle" fill="#0b3d20" font-size="13" font-weight="700">Household</text>
+<rect x="49" y="995" width="152" height="42" rx="8" fill="#dff7e8" stroke="#145a32" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="125.0" y="1019.2" text-anchor="middle" fill="#0b3d20" font-size="12.5" font-weight="700">Household</text>
+<line x1="390" y1="158" x2="390" y2="995" stroke="#9ab8a6" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="314" y="105" width="152" height="46" rx="8" fill="#0b3d20" stroke="#145a32" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="390.0" y="131.5" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Bolaman PCMS</text>
+<rect x="314" y="995" width="152" height="42" rx="8" fill="#0b3d20" stroke="#145a32" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="390.0" y="1019.2" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">Bolaman PCMS</text>
+<line x1="650" y1="158" x2="650" y2="995" stroke="#9ab8a6" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="574" y="105" width="152" height="46" rx="8" fill="#dff7e8" stroke="#145a32" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="650.0" y="131.5" text-anchor="middle" fill="#0b3d20" font-size="13" font-weight="700">Collector</text>
+<rect x="574" y="995" width="152" height="42" rx="8" fill="#dff7e8" stroke="#145a32" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="650.0" y="1019.2" text-anchor="middle" fill="#0b3d20" font-size="12.5" font-weight="700">Collector</text>
+<line x1="910" y1="158" x2="910" y2="995" stroke="#9ab8a6" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="834" y="105" width="152" height="46" rx="8" fill="#dff7e8" stroke="#145a32" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="910.0" y="131.5" text-anchor="middle" fill="#0b3d20" font-size="13" font-weight="700">Aggregator</text>
+<rect x="834" y="995" width="152" height="42" rx="8" fill="#dff7e8" stroke="#145a32" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="910.0" y="1019.2" text-anchor="middle" fill="#0b3d20" font-size="12.5" font-weight="700">Aggregator</text>
+<line x1="1170" y1="158" x2="1170" y2="995" stroke="#9ab8a6" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="1094" y="105" width="152" height="46" rx="8" fill="#dff7e8" stroke="#145a32" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1170.0" y="131.5" text-anchor="middle" fill="#0b3d20" font-size="13" font-weight="700">Finance Staff</text>
+<rect x="1094" y="995" width="152" height="42" rx="8" fill="#dff7e8" stroke="#145a32" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1170.0" y="1019.2" text-anchor="middle" fill="#0b3d20" font-size="12.5" font-weight="700">Finance Staff</text>
+<line x1="1410" y1="158" x2="1410" y2="995" stroke="#9ab8a6" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="1334" y="105" width="152" height="46" rx="8" fill="#dff7e8" stroke="#145a32" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1410.0" y="131.5" text-anchor="middle" fill="#0b3d20" font-size="13" font-weight="700">Recycling Plant</text>
+<rect x="1334" y="995" width="152" height="42" rx="8" fill="#dff7e8" stroke="#145a32" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1410.0" y="1019.2" text-anchor="middle" fill="#0b3d20" font-size="12.5" font-weight="700">Recycling Plant</text>
+<rect x="85" y="295" width="615" height="175" rx="8" fill="#fffdf5" stroke="#d97706" stroke-width="1.6" stroke-dasharray="6 3"/>
+<rect x="85" y="295" width="160" height="24" rx="5" fill="#d97706"/>
+<text x="95" y="311" fill="#ffffff" font-size="11.5" font-weight="800">alt [Collector Declines]</text>
+<line x1="85" y1="378" x2="700" y2="378" stroke="#1e7e45" stroke-width="1.4" stroke-dasharray="5 3"/>
+<rect x="85" y="378" width="160" height="22" rx="4" fill="#1e7e45"/>
+<text x="95" y="393" fill="#ffffff" font-size="11.5" font-weight="800">else [Collector Accepts]</text>
+<line x1="125" y1="192" x2="386" y2="192" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/><rect x="154.5" y="168.0" width="206" height="22" rx="5" fill="#ffffff" stroke="#d8e6dd" stroke-width="1"/><text x="257.5" y="183.0" text-anchor="middle" fill="#145a32" font-size="11" font-weight="600">1. Submit plastic request (REQ)</text>
+<path d="M 390,218 H 448 V 242 H 394" fill="none" stroke="#145a32" stroke-width="1.8" marker-end="url(#arr)"/><rect x="456" y="216" width="351" height="24" rx="5" fill="#f0fbf4" stroke="#b7e4c7"/><text x="464" y="232" fill="#145a32" font-size="11.5" font-weight="700">2. Auto-match best Available collector (area + load)</text>
+<line x1="390" y1="272" x2="646" y2="272" stroke="#0369a1" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-blue)"/><rect x="417.0" y="248.0" width="206" height="22" rx="5" fill="#ffffff" stroke="#d8e6dd" stroke-width="1"/><text x="520.0" y="263.0" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="600">3. Notify assignment (Assigned)</text>
+<line x1="650" y1="345" x2="394" y2="345" stroke="#b45309" stroke-width="2" marker-end="url(#arr-amber)"/><rect x="321.5" y="321.0" width="397" height="22" rx="5" fill="#ffffff" stroke="#d8e6dd" stroke-width="1"/><text x="520.0" y="336.0" text-anchor="middle" fill="#b45309" font-size="11" font-weight="600">4. Decline assignment + reason -&gt; Auto-reassign next collector</text>
+<line x1="650" y1="425" x2="394" y2="425" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/><rect x="417.0" y="401.0" width="206" height="22" rx="5" fill="#ffffff" stroke="#d8e6dd" stroke-width="1"/><text x="520.0" y="416.0" text-anchor="middle" fill="#145a32" font-size="11" font-weight="600">5. Accept assignment (Accepted)</text>
+<line x1="650" y1="455" x2="129" y2="455" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/><rect x="219.5" y="431.0" width="336" height="22" rx="5" fill="#ffffff" stroke="#d8e6dd" stroke-width="1"/><text x="387.5" y="446.0" text-anchor="middle" fill="#145a32" font-size="11" font-weight="600">6. Pick up separated plastics &amp; mark Collected (COL)</text>
+<line x1="650" y1="510" x2="906" y2="510" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/><rect x="646.0" y="486.0" width="268" height="22" rx="5" fill="#ffffff" stroke="#d8e6dd" stroke-width="1"/><text x="780.0" y="501.0" text-anchor="middle" fill="#145a32" font-size="11" font-weight="600">7. Deliver plastics to assigned / alt hub</text>
+<line x1="910" y1="552" x2="394" y2="552" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/><rect x="436.0" y="528.0" width="428" height="22" rx="5" fill="#ffffff" stroke="#d8e6dd" stroke-width="1"/><text x="650.0" y="543.0" text-anchor="middle" fill="#145a32" font-size="11" font-weight="600">8. Classify, weigh &amp; Finalize Delivery (DEL) — Locks Collector Rate</text>
+<line x1="390" y1="598" x2="1166" y2="598" stroke="#0369a1" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-blue)"/><rect x="661.5" y="574.0" width="237" height="22" rx="5" fill="#ffffff" stroke="#d8e6dd" stroke-width="1"/><text x="780.0" y="589.0" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="600">9. Queue verified unpaid items (GHS)</text>
+<rect x="355" y="618" width="850" height="66" rx="8" fill="#f0fbf4" stroke="#86efac" stroke-width="1.4"/>
+<line x1="1170" y1="646" x2="394" y2="646" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/><rect x="584.5" y="622.0" width="391" height="22" rx="5" fill="#ffffff" stroke="#d8e6dd" stroke-width="1"/><text x="780.0" y="637.0" text-anchor="middle" fill="#145a32" font-size="11" font-weight="600">10. Record Collector Payout (PAY) [Row-locked, No Double Pay]</text>
+<line x1="390" y1="672" x2="646" y2="672" stroke="#145a32" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr)"/><rect x="364.5" y="648.0" width="311" height="22" rx="5" fill="#ffffff" stroke="#d8e6dd" stroke-width="1"/><text x="520.0" y="663.0" text-anchor="middle" fill="#145a32" font-size="11" font-weight="600">11. Bolaman -&gt; Collector Payment Disbursed (GHS)</text>
+<line x1="910" y1="724" x2="394" y2="724" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/><rect x="494.5" y="700.0" width="311" height="22" rx="5" fill="#ffffff" stroke="#d8e6dd" stroke-width="1"/><text x="650.0" y="715.0" text-anchor="middle" fill="#145a32" font-size="11" font-weight="600">12. Create Batch (BAT) &amp; Dispatch Transfer (TRF)</text>
+<line x1="390" y1="768" x2="1406" y2="768" stroke="#0369a1" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-blue)"/><rect x="781.5" y="744.0" width="237" height="22" rx="5" fill="#ffffff" stroke="#d8e6dd" stroke-width="1"/><text x="900.0" y="759.0" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="600">13. Notify incoming plastic transfer</text>
+<line x1="1410" y1="816" x2="394" y2="816" stroke="#145a32" stroke-width="2" marker-end="url(#arr)"/><rect x="726.0" y="792.0" width="348" height="22" rx="5" fill="#ffffff" stroke="#d8e6dd" stroke-width="1"/><text x="900.0" y="807.0" text-anchor="middle" fill="#145a32" font-size="11" font-weight="600">14. Confirm received kg, rejects &amp; discrepancies (RCP)</text>
+<path d="M 390,844 H 448 V 868 H 394" fill="none" stroke="#145a32" stroke-width="1.8" marker-end="url(#arr)"/><rect x="456" y="842" width="424" height="24" rx="5" fill="#f0fbf4" stroke="#b7e4c7"/><text x="464" y="858" fill="#145a32" font-size="11.5" font-weight="700">15. Preserve dispatched_weight &amp; auto-create Plant Invoice (INV)</text>
+<rect x="355" y="892" width="1090" height="84" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+<line x1="1410" y1="922" x2="1174" y2="922" stroke="#0369a1" stroke-width="2" marker-end="url(#arr-blue)"/><rect x="1097.5" y="898.0" width="385" height="22" rx="5" fill="#ffffff" stroke="#d8e6dd" stroke-width="1"/><text x="1290.0" y="913.0" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="600">16. Settle Bolaman Invoice (Recycling Plant -&gt; Bolaman, GHS)</text>
+<line x1="1170" y1="958" x2="394" y2="958" stroke="#0369a1" stroke-width="2" marker-end="url(#arr-blue)"/><rect x="563.0" y="934.0" width="434" height="22" rx="5" fill="#ffffff" stroke="#d8e6dd" stroke-width="1"/><text x="780.0" y="949.0" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="600">17. Record Incoming Plant Payment (INV = Paid) &amp; Update Gross Margin</text>
+</svg></div><div style="display:flex;justify-content:space-between;align-items:center;margin:28px 0 10px"><h2 style="margin:0;flex:1">5. Collection Request State Transition Diagram</h2><a href="/bolaman/guide/diagram/5_Request_State_Transition_Diagram.png" class="btn no-print" style="margin-left:12px;padding:7px 13px;font-size:0.82rem">Download PNG</a></div><div class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 620" width="1520" height="620" style="background:#ffffff;font-family:Segoe UI, Inter, Arial, sans-serif">
+
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#145a32"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+  </marker>
+  <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+    <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#062814" flood-opacity="0.08"/>
+  </filter>
+</defs>
+
+<rect x="0" y="0" width="1520" height="620" fill="#ffffff"/>
+<rect x="24" y="18" width="1472" height="58" rx="10" fill="#0b3d20"/>
+<text x="44" y="45" fill="#ffffff" font-size="20" font-weight="800">5. Collection Request State Transition Diagram</text>
+<text x="44" y="65" fill="#b8ebd0" font-size="12.5" font-weight="500">Horizontal Happy Path with Dedicated Top Decline/Reassign Rail &amp; Bottom Cancellation Rail (Zero Crossings)</text>
+<circle cx="58" cy="315" r="13" fill="#0b3d20"/>
+<circle cx="1462" cy="315" r="15" fill="#ffffff" stroke="#0b3d20" stroke-width="2.5"/>
+<circle cx="1462" cy="315" r="9" fill="#0b3d20"/>
+<rect x="120" y="282" width="125" height="66" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="182.5" y="310.0" text-anchor="middle" fill="#0b3d20" font-size="13.5" font-weight="700">Pending</text>
+<text x="182.5" y="327.5" text-anchor="middle" fill="#3b5245" font-size="12.0" font-weight="500">Submitted</text>
+<rect x="305" y="282" width="140" height="66" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="375.0" y="310.0" text-anchor="middle" fill="#0b3d20" font-size="13.5" font-weight="700">Assigned</text>
+<text x="375.0" y="327.5" text-anchor="middle" fill="#3b5245" font-size="12.0" font-weight="500">Awaiting Accept</text>
+<rect x="515" y="282" width="135" height="66" rx="12" fill="#dff7e8" stroke="#1e7e45" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="582.5" y="310.0" text-anchor="middle" fill="#0b3d20" font-size="13.5" font-weight="700">Accepted</text>
+<text x="582.5" y="327.5" text-anchor="middle" fill="#3b5245" font-size="12.0" font-weight="500">Confirmed</text>
+<rect x="715" y="282" width="135" height="66" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="782.5" y="310.0" text-anchor="middle" fill="#0b3d20" font-size="13.5" font-weight="700">Scheduled</text>
+<text x="782.5" y="327.5" text-anchor="middle" fill="#3b5245" font-size="12.0" font-weight="500">Time Agreed</text>
+<rect x="910" y="282" width="135" height="66" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="977.5" y="310.0" text-anchor="middle" fill="#0b3d20" font-size="13.5" font-weight="700">On the Way</text>
+<text x="977.5" y="327.5" text-anchor="middle" fill="#3b5245" font-size="12.0" font-weight="500">En Route</text>
+<rect x="1105" y="282" width="140" height="66" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1175.0" y="310.0" text-anchor="middle" fill="#0b3d20" font-size="13.5" font-weight="700">Collected</text>
+<text x="1175.0" y="327.5" text-anchor="middle" fill="#3b5245" font-size="12.0" font-weight="500">COL Created</text>
+<rect x="1295" y="282" width="125" height="66" rx="12" fill="#dff7e8" stroke="#1e7e45" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1357.5" y="310.0" text-anchor="middle" fill="#0b3d20" font-size="13.5" font-weight="700">Delivered</text>
+<text x="1357.5" y="327.5" text-anchor="middle" fill="#3b5245" font-size="12.0" font-weight="500">DEL Finalized</text>
+<line x1="71" y1="315" x2="118" y2="315" stroke="#145a32" stroke-width="2.2" marker-end="url(#arr)"/>
+<line x1="245" y1="315" x2="303" y2="315" stroke="#145a32" stroke-width="2.2" marker-end="url(#arr)"/>
+<rect x="237.0" y="254.0" width="74" height="22" rx="5" fill="#ffffff" stroke="#cfe3d6" stroke-width="1"/><text x="274.0" y="269.0" text-anchor="middle" fill="#145a32" font-size="10.5" font-weight="600">Auto / Ops</text>
+<line x1="445" y1="315" x2="513" y2="315" stroke="#145a32" stroke-width="2.2" marker-end="url(#arr)"/>
+<rect x="448.0" y="254.0" width="62" height="22" rx="5" fill="#ffffff" stroke="#cfe3d6" stroke-width="1"/><text x="479.0" y="269.0" text-anchor="middle" fill="#145a32" font-size="10.5" font-weight="600">Accept</text>
+<line x1="650" y1="315" x2="713" y2="315" stroke="#145a32" stroke-width="2.2" marker-end="url(#arr)"/>
+<rect x="650.0" y="254.0" width="63" height="22" rx="5" fill="#ffffff" stroke="#cfe3d6" stroke-width="1"/><text x="681.5" y="269.0" text-anchor="middle" fill="#145a32" font-size="10.5" font-weight="600">Schedule</text>
+<line x1="850" y1="315" x2="908" y2="315" stroke="#145a32" stroke-width="2.2" marker-end="url(#arr)"/>
+<rect x="848.0" y="254.0" width="62" height="22" rx="5" fill="#ffffff" stroke="#cfe3d6" stroke-width="1"/><text x="879.0" y="269.0" text-anchor="middle" fill="#145a32" font-size="10.5" font-weight="600">Depart</text>
+<line x1="1045" y1="315" x2="1103" y2="315" stroke="#145a32" stroke-width="2.2" marker-end="url(#arr)"/>
+<rect x="1043.0" y="254.0" width="62" height="22" rx="5" fill="#ffffff" stroke="#cfe3d6" stroke-width="1"/><text x="1074.0" y="269.0" text-anchor="middle" fill="#145a32" font-size="10.5" font-weight="600">Pick Up</text>
+<line x1="1245" y1="315" x2="1293" y2="315" stroke="#145a32" stroke-width="2.2" marker-end="url(#arr)"/>
+<rect x="1226.0" y="254.0" width="86" height="22" rx="5" fill="#ffffff" stroke="#cfe3d6" stroke-width="1"/><text x="1269.0" y="269.0" text-anchor="middle" fill="#145a32" font-size="10.5" font-weight="600">Hub Finalize</text>
+<line x1="1420" y1="315" x2="1445" y2="315" stroke="#145a32" stroke-width="2.2" marker-end="url(#arr)"/>
+<path d="M 365,282 V 210 H 415 V 279" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arr-amber)"/>
+<rect x="357.0" y="184.0" width="176" height="22" rx="5" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/><text x="445.0" y="199.0" text-anchor="middle" fill="#92400e" font-size="11" font-weight="600">Declined (Auto-Reassigned)</text>
+<path d="M 330,282 V 145 H 182 V 279" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-amber)"/>
+<rect x="153.0" y="119.0" width="206" height="22" rx="5" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/><text x="256.0" y="134.0" text-anchor="middle" fill="#92400e" font-size="11" font-weight="600">Declined (No Backup -&gt; Pending)</text>
+<path d="M 582,282 V 105 H 152 V 279" fill="none" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-amber)"/>
+<rect x="321.5" y="94.0" width="257" height="22" rx="5" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/><text x="450.0" y="109.0" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="600">Collector Releases Assignment -&gt; Reassign</text>
+<path d="M 620,282 V 185 H 1175 V 279" fill="none" stroke="#0369a1" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-blue)"/>
+<rect x="713.0" y="174.0" width="374" height="22" rx="5" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1"/><text x="900.0" y="189.0" text-anchor="middle" fill="#075985" font-size="10.5" font-weight="600">Direct Pickup Completed (Optional Skip of Intermediate Steps)</text>
+<rect x="690" y="485" width="165" height="62" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="772.5" y="511.0" text-anchor="middle" fill="#991b1b" font-size="13.5" font-weight="700">Cancelled</text>
+<text x="772.5" y="528.5" text-anchor="middle" fill="#3b5245" font-size="12.0" font-weight="500">Authorized Cancel</text>
+<circle cx="945" cy="516" r="14" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>
+<circle cx="945" cy="516" r="8" fill="#b91c1c"/>
+<line x1="855" y1="516" x2="928" y2="516" stroke="#b91c1c" stroke-width="2" marker-end="url(#arr-red)"/>
+<line x1="182" y1="348" x2="182" y2="432" stroke="#b91c1c" stroke-width="1.8"/>
+<line x1="375" y1="348" x2="375" y2="432" stroke="#b91c1c" stroke-width="1.8"/>
+<line x1="772" y1="348" x2="772" y2="482" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arr-red)"/>
+<line x1="182" y1="432" x2="772" y2="432" stroke="#b91c1c" stroke-width="1.8"/>
+<rect x="293.5" y="421.0" width="373" height="22" rx="5" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/><text x="480.0" y="436.0" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="600">Household (Pending/Assigned) or Operations Cancels Request</text>
+</svg></div><div style="display:flex;justify-content:space-between;align-items:center;margin:28px 0 10px"><h2 style="margin:0;flex:1">6. Entity Relationship Diagram (ERD)</h2><a href="/bolaman/guide/diagram/6_Entity_Relationship_Diagram_ERD.png" class="btn no-print" style="margin-left:12px;padding:7px 13px;font-size:0.82rem">Download PNG</a></div><div class="diagram-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1620 1080" width="1620" height="1080" style="background:#ffffff;font-family:Segoe UI, Inter, Arial, sans-serif">
+
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#145a32"/>
+  </marker>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+  </marker>
+  <filter id="shadow" x="-6%" y="-6%" width="112%" height="118%">
+    <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#062814" flood-opacity="0.08"/>
+  </filter>
+</defs>
+
+<rect x="0" y="0" width="1620" height="1080" fill="#ffffff"/>
+<rect x="24" y="18" width="1572" height="58" rx="10" fill="#0b3d20"/>
+<text x="44" y="45" fill="#ffffff" font-size="20" font-weight="800">6. Entity Relationship Diagram (ERD — 33-Table Relational Schema)</text>
+<text x="44" y="65" fill="#b8ebd0" font-size="12.5" font-weight="500">Grouped into 4 Clean Architectural Domains with Orthogonal Connectors &amp; Zero Clutter</text>
+<rect x="24" y="92" width="1572" height="218" rx="11" fill="#f6fbf8" stroke="#dce6e0"/>
+<text x="40" y="111" fill="#4c6356" font-size="11" font-weight="800" letter-spacing="0.5">DOMAIN 1: IDENTITY, ROLES &amp; FACILITY PROFILES</text>
+<rect x="24" y="325" width="1572" height="220" rx="11" fill="#f5f9fc" stroke="#dce6e0"/>
+<text x="40" y="344" fill="#4c6356" font-size="11" font-weight="800" letter-spacing="0.5">DOMAIN 2: HOUSEHOLD REQUESTS, PICKUPS &amp; VERIFIED AGGREGATION DELIVERIES</text>
+<rect x="24" y="560" width="1572" height="225" rx="11" fill="#fbfaf5" stroke="#dce6e0"/>
+<text x="40" y="579" fill="#4c6356" font-size="11" font-weight="800" letter-spacing="0.5">DOMAIN 3: DUAL HISTORICAL PRICING, COLLECTOR PAYOUTS &amp; INCENTIVES</text>
+<rect x="24" y="800" width="1572" height="248" rx="11" fill="#f8f6fc" stroke="#dce6e0"/>
+<text x="40" y="819" fill="#4c6356" font-size="11" font-weight="800" letter-spacing="0.5">DOMAIN 4: INVENTORY BATCHES, RECYCLING PLANT TRANSFERS &amp; BOLAMAN REVENUE INVOICES</text>
+<rect x="42" y="128" width="175" height="92" rx="7" fill="#ffffff" stroke="#0b3d20" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="42" y="128" width="175" height="25" rx="7" fill="#0b3d20"/>
+<rect x="42" y="143" width="175" height="10" fill="#0b3d20"/>
+<text x="129.5" y="145" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">roles</text>
+<text x="51" y="169" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK role_id</text>
+<text x="51" y="184" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">UK role_name</text>
+<text x="51" y="199" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   display_name</text>
+<rect x="275" y="128" width="200" height="122" rx="7" fill="#ffffff" stroke="#0b3d20" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="275" y="128" width="200" height="25" rx="7" fill="#0b3d20"/>
+<rect x="275" y="143" width="200" height="10" fill="#0b3d20"/>
+<text x="375.0" y="145" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">users</text>
+<text x="284" y="169" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK user_id</text>
+<text x="284" y="184" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK role_id</text>
+<text x="284" y="199" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">UK email / username</text>
+<text x="284" y="214" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   password_hash</text>
+<text x="284" y="229" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   account_status</text>
+<rect x="545" y="128" width="185" height="106" rx="7" fill="#ffffff" stroke="#1e7e45" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="545" y="128" width="185" height="25" rx="7" fill="#1e7e45"/>
+<rect x="545" y="143" width="185" height="10" fill="#1e7e45"/>
+<text x="637.5" y="145" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">households</text>
+<text x="554" y="169" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK household_id</text>
+<text x="554" y="184" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK user_id (UK)</text>
+<text x="554" y="199" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   address, area</text>
+<text x="554" y="214" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   contact_number</text>
+<rect x="790" y="128" width="205" height="106" rx="7" fill="#ffffff" stroke="#1e7e45" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="790" y="128" width="205" height="25" rx="7" fill="#1e7e45"/>
+<rect x="790" y="143" width="205" height="10" fill="#1e7e45"/>
+<text x="892.5" y="145" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">collectors</text>
+<text x="799" y="169" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK collector_id</text>
+<text x="799" y="184" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK user_id (UK)</text>
+<text x="799" y="199" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK default_point_id</text>
+<text x="799" y="214" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   availability_status</text>
+<rect x="1055" y="128" width="215" height="106" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="1055" y="128" width="215" height="25" rx="7" fill="#0369a1"/>
+<rect x="1055" y="143" width="215" height="10" fill="#0369a1"/>
+<text x="1162.5" y="145" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">aggregation_points</text>
+<text x="1064" y="169" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK aggregation_point_id</text>
+<text x="1064" y="184" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">UK point_code</text>
+<text x="1064" y="199" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   name, area</text>
+<text x="1064" y="214" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   status</text>
+<rect x="1335" y="128" width="235" height="106" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="1335" y="128" width="235" height="25" rx="7" fill="#0369a1"/>
+<rect x="1335" y="143" width="235" height="10" fill="#0369a1"/>
+<text x="1452.5" y="145" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">aggregator_point_assign</text>
+<text x="1344" y="169" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK assignment_id</text>
+<text x="1344" y="184" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK aggregator_id</text>
+<text x="1344" y="199" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK aggregation_point_id</text>
+<text x="1344" y="214" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   status (M:N link)</text>
+<rect x="42" y="236" width="175" height="62" rx="7" fill="#ffffff" stroke="#475569" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="42" y="236" width="175" height="25" rx="7" fill="#475569"/>
+<rect x="42" y="251" width="175" height="10" fill="#475569"/>
+<text x="129.5" y="253" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">role_permissions</text>
+<text x="51" y="277" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK/FK role_id</text>
+<text x="51" y="292" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK/FK permission_id</text>
+<polyline points="217,172 275,172" fill="none" stroke="#145a32" stroke-width="1.7"/>
+<text x="224" y="166" fill="#145a32" font-size="10.5" font-weight="800">1</text>
+<text x="248" y="166" fill="#145a32" font-size="10.5" font-weight="800">0..*</text>
+<polyline points="130,220 130,236" fill="none" stroke="#145a32" stroke-width="1.7"/>
+<text x="136" y="232" fill="#145a32" font-size="10.5" font-weight="800">1</text>
+<polyline points="475,168 545,168" fill="none" stroke="#145a32" stroke-width="1.7"/>
+<rect x="479.0" y="144.0" width="62" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="510.0" y="159.0" text-anchor="middle" fill="#145a32" font-size="10" font-weight="600">1:1</text>
+<polyline points="375,250 375,274 892,274 892,234" fill="none" stroke="#145a32" stroke-width="1.7"/>
+<rect x="573.5" y="263.0" width="133" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="640.0" y="278.0" text-anchor="middle" fill="#145a32" font-size="10" font-weight="600">1:1 collector profile</text>
+<polyline points="995,172 1055,172" fill="none" stroke="#145a32" stroke-width="1.7"/>
+<rect x="994.0" y="147.0" width="62" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="1025.0" y="162.0" text-anchor="middle" fill="#145a32" font-size="10" font-weight="600">default</text>
+<text x="1000" y="186" fill="#145a32" font-size="10.5" font-weight="800">0..*</text>
+<text x="1033" y="186" fill="#145a32" font-size="10.5" font-weight="800">0..1</text>
+<polyline points="1270,172 1335,172" fill="none" stroke="#145a32" stroke-width="1.7"/>
+<rect x="1271.0" y="147.0" width="62" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="1302.0" y="162.0" text-anchor="middle" fill="#145a32" font-size="10" font-weight="600">M:N</text>
+<text x="1276" y="186" fill="#145a32" font-size="10.5" font-weight="800">1</text>
+<text x="1308" y="186" fill="#145a32" font-size="10.5" font-weight="800">0..*</text>
+<rect x="42" y="362" width="240" height="124" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="42" y="362" width="240" height="25" rx="7" fill="#0369a1"/>
+<rect x="42" y="377" width="240" height="10" fill="#0369a1"/>
+<text x="162.0" y="379" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">collection_requests</text>
+<text x="51" y="403" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK request_id</text>
+<text x="51" y="418" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">UK request_reference</text>
+<text x="51" y="433" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK household_id</text>
+<text x="51" y="448" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK assigned_collector_id</text>
+<text x="51" y="463" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   request_status</text>
+<rect x="345" y="362" width="235" height="124" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="345" y="362" width="235" height="25" rx="7" fill="#0369a1"/>
+<rect x="345" y="377" width="235" height="10" fill="#0369a1"/>
+<text x="462.5" y="379" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">req_collector_assign</text>
+<text x="354" y="403" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK id</text>
+<text x="354" y="418" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK request_id</text>
+<text x="354" y="433" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK collector_id</text>
+<text x="354" y="448" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   response_status</text>
+<text x="354" y="463" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   response_notes</text>
+<rect x="645" y="362" width="215" height="124" rx="7" fill="#ffffff" stroke="#1e7e45" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="645" y="362" width="215" height="25" rx="7" fill="#1e7e45"/>
+<rect x="645" y="377" width="215" height="10" fill="#1e7e45"/>
+<text x="752.5" y="379" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">collections</text>
+<text x="654" y="403" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK collection_id</text>
+<text x="654" y="418" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">UK collection_reference</text>
+<text x="654" y="433" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK request_id (UK)</text>
+<text x="654" y="448" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK collector_id</text>
+<text x="654" y="463" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   collection_status</text>
+<rect x="925" y="362" width="250" height="124" rx="7" fill="#ffffff" stroke="#1e7e45" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="925" y="362" width="250" height="25" rx="7" fill="#1e7e45"/>
+<rect x="925" y="377" width="250" height="10" fill="#1e7e45"/>
+<text x="1050.0" y="379" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">deliveries</text>
+<text x="934" y="403" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK delivery_id</text>
+<text x="934" y="418" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">UK delivery_reference</text>
+<text x="934" y="433" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK collection_id (null)</text>
+<text x="934" y="448" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK collector_id, point_id</text>
+<text x="934" y="463" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   delivery_status</text>
+<rect x="1245" y="362" width="255" height="124" rx="7" fill="#ffffff" stroke="#145a32" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="1245" y="362" width="255" height="25" rx="7" fill="#145a32"/>
+<rect x="1245" y="377" width="255" height="10" fill="#145a32"/>
+<text x="1372.5" y="379" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">delivery_items</text>
+<text x="1254" y="403" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK delivery_item_id</text>
+<text x="1254" y="418" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK delivery_id</text>
+<text x="1254" y="433" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK category_id, rate_id</text>
+<text x="1254" y="448" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   verified_weight (kg)</text>
+<text x="1254" y="463" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   calculated_value (GHS)</text>
+<polyline points="282,422 345,422" fill="none" stroke="#145a32" stroke-width="1.7"/>
+<rect x="282.0" y="397.0" width="62" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="313.0" y="412.0" text-anchor="middle" fill="#145a32" font-size="10" font-weight="600">1:N</text>
+<polyline points="162,486 162,516 752,516 752,486" fill="none" stroke="#145a32" stroke-width="1.7"/>
+<rect x="407.5" y="505.0" width="105" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="460.0" y="520.0" text-anchor="middle" fill="#145a32" font-size="10" font-weight="600">1:1 pickup (COL)</text>
+<polyline points="860,422 925,422" fill="none" stroke="#145a32" stroke-width="1.7"/>
+<rect x="861.0" y="397.0" width="62" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="892.0" y="412.0" text-anchor="middle" fill="#145a32" font-size="10" font-weight="600">1:N</text>
+<polyline points="1175,422 1245,422" fill="none" stroke="#145a32" stroke-width="1.7"/>
+<rect x="1177.0" y="397.0" width="66" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="1210.0" y="412.0" text-anchor="middle" fill="#145a32" font-size="10" font-weight="600">1:N items</text>
+<polyline points="637,234 637,306 162,306 162,362" fill="none" stroke="#145a32" stroke-width="1.7"/>
+<rect x="346.5" y="295.0" width="77" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="385.0" y="310.0" text-anchor="middle" fill="#145a32" font-size="10" font-weight="600">1:N submits</text>
+<rect x="42" y="598" width="220" height="110" rx="7" fill="#ffffff" stroke="#b45309" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="42" y="598" width="220" height="25" rx="7" fill="#b45309"/>
+<rect x="42" y="613" width="220" height="10" fill="#b45309"/>
+<text x="152.0" y="615" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">incentive_programmes</text>
+<text x="51" y="639" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK programme_id</text>
+<text x="51" y="654" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   programme_name</text>
+<text x="51" y="669" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   reward_type_label</text>
+<text x="51" y="684" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   programme_status</text>
+<rect x="325" y="598" width="235" height="110" rx="7" fill="#ffffff" stroke="#b45309" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="325" y="598" width="235" height="25" rx="7" fill="#b45309"/>
+<rect x="325" y="613" width="235" height="10" fill="#b45309"/>
+<text x="442.5" y="615" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">household_incentives</text>
+<text x="334" y="639" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK incentive_id</text>
+<text x="334" y="654" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK household_id</text>
+<text x="334" y="669" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK programme_id</text>
+<text x="334" y="684" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   approved / issued</text>
+<rect x="635" y="598" width="210" height="110" rx="7" fill="#ffffff" stroke="#145a32" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="635" y="598" width="210" height="25" rx="7" fill="#145a32"/>
+<rect x="635" y="613" width="210" height="10" fill="#145a32"/>
+<text x="740.0" y="615" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">plastic_categories</text>
+<text x="644" y="639" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK category_id</text>
+<text x="644" y="654" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">UK category_code</text>
+<text x="644" y="669" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   category_name</text>
+<text x="644" y="684" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   unit_of_measurement</text>
+<rect x="905" y="598" width="250" height="124" rx="7" fill="#ffffff" stroke="#145a32" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="905" y="598" width="250" height="25" rx="7" fill="#145a32"/>
+<rect x="905" y="613" width="250" height="10" fill="#145a32"/>
+<text x="1030.0" y="615" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">plastic_rates</text>
+<text x="914" y="639" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK rate_id</text>
+<text x="914" y="654" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK category_id</text>
+<text x="914" y="669" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   rate_type (buy / sale)</text>
+<text x="914" y="684" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   rate_per_unit (GHS)</text>
+<text x="914" y="699" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   effective_from / to</text>
+<rect x="1225" y="598" width="175" height="110" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="1225" y="598" width="175" height="25" rx="7" fill="#0369a1"/>
+<rect x="1225" y="613" width="175" height="10" fill="#0369a1"/>
+<text x="1312.5" y="615" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">payment_deliv_items</text>
+<text x="1234" y="639" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK payment_item_id</text>
+<text x="1234" y="654" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK payment_id</text>
+<text x="1234" y="669" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK delivery_item_id</text>
+<text x="1234" y="684" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   amount_allocated</text>
+<rect x="1430" y="598" width="150" height="124" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="1430" y="598" width="150" height="25" rx="7" fill="#0369a1"/>
+<rect x="1430" y="613" width="150" height="10" fill="#0369a1"/>
+<text x="1505.0" y="615" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">payments</text>
+<text x="1439" y="639" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK payment_id</text>
+<text x="1439" y="654" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">UK payment_ref</text>
+<text x="1439" y="669" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK collector_id</text>
+<text x="1439" y="684" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   amount (GHS)</text>
+<text x="1439" y="699" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   payment_status</text>
+<polyline points="262,652 325,652" fill="none" stroke="#b45309" stroke-width="1.7"/>
+<rect x="262.0" y="627.0" width="62" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="293.0" y="642.0" text-anchor="middle" fill="#b45309" font-size="10" font-weight="600">1:N</text>
+<polyline points="845,652 905,652" fill="none" stroke="#145a32" stroke-width="1.7"/>
+<rect x="844.0" y="627.0" width="62" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="875.0" y="642.0" text-anchor="middle" fill="#145a32" font-size="10" font-weight="600">1:N</text>
+<polyline points="1155,640 1195,640 1195,455 1245,455" fill="none" stroke="#145a32" stroke-width="1.7"/>
+<rect x="1159.0" y="539.0" width="72" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="1195.0" y="554.0" text-anchor="middle" fill="#145a32" font-size="10" font-weight="600">locks rate</text>
+<polyline points="1312,486 1312,598" fill="none" stroke="#0369a1" stroke-width="1.7"/>
+<rect x="1281.0" y="531.0" width="62" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="1312.0" y="546.0" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="600">1:N paid</text>
+<polyline points="1400,652 1430,652" fill="none" stroke="#0369a1" stroke-width="1.7"/>
+<rect x="42" y="842" width="225" height="124" rx="7" fill="#ffffff" stroke="#6d28d9" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="42" y="842" width="225" height="25" rx="7" fill="#6d28d9"/>
+<rect x="42" y="857" width="225" height="10" fill="#6d28d9"/>
+<text x="154.5" y="859" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">inventory_batches</text>
+<text x="51" y="883" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK batch_id</text>
+<text x="51" y="898" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">UK batch_reference</text>
+<text x="51" y="913" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK aggregation_point_id</text>
+<text x="51" y="928" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK category_id</text>
+<text x="51" y="943" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   available_weight</text>
+<rect x="325" y="842" width="225" height="110" rx="7" fill="#ffffff" stroke="#6d28d9" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="325" y="842" width="225" height="25" rx="7" fill="#6d28d9"/>
+<rect x="325" y="857" width="225" height="10" fill="#6d28d9"/>
+<text x="437.5" y="859" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">batch_delivery_items</text>
+<text x="334" y="883" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK id</text>
+<text x="334" y="898" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK batch_id</text>
+<text x="334" y="913" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK delivery_item_id</text>
+<text x="334" y="928" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   quantity_allocated</text>
+<rect x="610" y="842" width="225" height="124" rx="7" fill="#ffffff" stroke="#6d28d9" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="610" y="842" width="225" height="25" rx="7" fill="#6d28d9"/>
+<rect x="610" y="857" width="225" height="10" fill="#6d28d9"/>
+<text x="722.5" y="859" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">transfers</text>
+<text x="619" y="883" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK transfer_id</text>
+<text x="619" y="898" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">UK transfer_reference</text>
+<text x="619" y="913" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK batch_id</text>
+<text x="619" y="928" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK recycling_plant_id</text>
+<text x="619" y="943" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   dispatched_weight</text>
+<rect x="895" y="842" width="230" height="124" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="895" y="842" width="230" height="25" rx="7" fill="#0369a1"/>
+<rect x="895" y="857" width="230" height="10" fill="#0369a1"/>
+<text x="1010.0" y="859" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">transfer_receipts</text>
+<text x="904" y="883" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK receipt_id</text>
+<text x="904" y="898" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">UK receipt_reference</text>
+<text x="904" y="913" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK transfer_id (UK)</text>
+<text x="904" y="928" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   received_weight</text>
+<text x="904" y="943" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   discrepancy_weight</text>
+<rect x="1185" y="842" width="225" height="124" rx="7" fill="#ffffff" stroke="#0b3d20" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="1185" y="842" width="225" height="25" rx="7" fill="#0b3d20"/>
+<rect x="1185" y="857" width="225" height="10" fill="#0b3d20"/>
+<text x="1297.5" y="859" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">plant_invoices</text>
+<text x="1194" y="883" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK invoice_id</text>
+<text x="1194" y="898" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">UK invoice_reference</text>
+<text x="1194" y="913" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK transfer_id, rate_id</text>
+<text x="1194" y="928" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   amount_due / paid</text>
+<text x="1194" y="943" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   invoice_status</text>
+<rect x="1445" y="842" width="138" height="110" rx="7" fill="#ffffff" stroke="#0b3d20" stroke-width="1.7" filter="url(#shadow)"/>
+<rect x="1445" y="842" width="138" height="25" rx="7" fill="#0b3d20"/>
+<rect x="1445" y="857" width="138" height="10" fill="#0b3d20"/>
+<text x="1514.0" y="859" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="800">recycling_plants</text>
+<text x="1454" y="883" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">PK plant_id</text>
+<text x="1454" y="898" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">FK user_id</text>
+<text x="1454" y="913" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   plant_name</text>
+<text x="1454" y="928" fill="#1f2933" font-size="10.5" font-family="Consolas, monospace">   status</text>
+<polyline points="267,896 325,896" fill="none" stroke="#6d28d9" stroke-width="1.7"/>
+<rect x="265.0" y="871.0" width="62" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="296.0" y="886.0" text-anchor="middle" fill="#6d28d9" font-size="10" font-weight="600">1:N</text>
+<polyline points="154,966 154,1006 722,1006 722,966" fill="none" stroke="#6d28d9" stroke-width="1.7"/>
+<rect x="362.0" y="995.0" width="156" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="440.0" y="1010.0" text-anchor="middle" fill="#6d28d9" font-size="10" font-weight="600">1:N dispatched from batch</text>
+<polyline points="835,896 895,896" fill="none" stroke="#0369a1" stroke-width="1.7"/>
+<rect x="834.0" y="871.0" width="62" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="865.0" y="886.0" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="600">1:1</text>
+<polyline points="1125,896 1185,896" fill="none" stroke="#0b3d20" stroke-width="1.7"/>
+<rect x="1124.0" y="871.0" width="62" height="22" rx="5" fill="#ffffff" stroke="#dce6e0" stroke-width="1"/><text x="1155.0" y="886.0" text-anchor="middle" fill="#0b3d20" font-size="10" font-weight="600">1:1 INV</text>
+<polyline points="1410,896 1445,896" fill="none" stroke="#0b3d20" stroke-width="1.7"/>
+<rect x="42" y="1020" width="1540" height="22" rx="4" fill="#edf4ef"/>
+<text x="54" y="1035" fill="#3b5245" font-size="11" font-weight="600">Governance &amp; Supporting Tables (also linked to users): payment_disputes · operational_complaints · correction_requests · separation_guidelines · notifications · audit_logs · system_settings · idempotency_tokens · backup_logs (33 tables total)</text>
+</svg></div>
+</div>
+</body>
+</html>
