@@ -1,5 +1,5 @@
 <div class="info-banner mb-16">
-    <strong>Configurable Incentive Engine:</strong> No reward formula is hardcoded. Until Bolaman activates an approved programme below, households see a clear "Programme Not Yet Active" message and no imaginary rewards are generated. Rewards are evaluated only on verified deliveries — never on registration or unverified requests.
+    <strong>Two-Stage Incentive Control:</strong> Head of Operations / Admin configures programmes and <strong>approves or rejects</strong> qualifying household rewards earned from verified deliveries. Approved rewards are automatically routed to <strong>Finance Staff</strong> for official issuance.
 </div>
 
 <section class="card mb-16">
@@ -96,17 +96,20 @@
 </section>
 
 <section class="card">
-    <div class="card-header"><h3>Household Incentive Transactions &amp; Approvals</h3></div>
+    <div class="card-header">
+        <h3>Household Incentive Transactions &amp; Operations Approval</h3>
+        <span class="badge badge-info">Stage 1: Operations Approves → Stage 2: Finance Issues</span>
+    </div>
     <?php if (empty($transactions)): ?>
         <div class="empty-state">No household incentive transactions recorded yet.</div>
     <?php else: ?>
         <div class="table-responsive">
             <table class="table table-compact">
-                <thead><tr><th>Household</th><th>Programme</th><th>Delivery Ref</th><th>Reward</th><th>Status</th><th>Review</th></tr></thead>
+                <thead><tr><th>Household</th><th>Programme</th><th>Delivery Ref</th><th>Reward</th><th>Status</th><th>Operations Approval / Issuance Tracking</th></tr></thead>
                 <tbody>
                 <?php foreach ($transactions as $t): ?>
                     <tr>
-                        <td><?= e($t['household_name']) ?></td>
+                        <td><strong><?= e($t['household_name']) ?></strong><br><small class="text-muted"><?= format_date($t['created_at']) ?></small></td>
                         <td><?= e($t['programme_name']) ?></td>
                         <td><?= e($t['delivery_reference'] ?: '—') ?></td>
                         <td><strong><?= number_format((float) $t['amount_or_points'], 2) ?> <?= e($t['reward_type']) ?></strong></td>
@@ -116,14 +119,19 @@
                                 <form method="post" action="/ops/incentives/transactions/<?= (int) $t['incentive_id'] ?>/review" class="inline-form">
                                     <?= csrf_field() ?>
                                     <select name="decision">
-                                        <option value="approved">Approve</option>
-                                        <option value="issued">Approve &amp; Issue</option>
+                                        <option value="approved">Approve (Send to Finance)</option>
                                         <option value="rejected">Reject</option>
                                     </select>
                                     <button type="submit" class="btn btn-primary btn-sm">Apply</button>
                                 </form>
+                            <?php elseif ($t['incentive_status'] === 'approved'): ?>
+                                <span class="text-sm text-success">Approved by <?= e($t['approved_by_name'] ?: 'Operations') ?></span><br>
+                                <small class="text-muted">Awaiting Finance Staff issuance</small>
+                            <?php elseif ($t['incentive_status'] === 'issued'): ?>
+                                <span class="text-sm text-success">Issued by <?= e($t['issued_by_name'] ?: 'Finance') ?></span><br>
+                                <small class="text-muted">Ref: <?= e($t['issuance_reference'] ?: '—') ?><?= !empty($t['issued_at']) ? ' · ' . format_date($t['issued_at']) : '' ?></small>
                             <?php else: ?>
-                                <span class="text-muted text-sm">Reviewed</span>
+                                <span class="text-muted text-sm">Reviewed<?= !empty($t['approved_by_name']) ? ' by ' . e($t['approved_by_name']) : '' ?></span>
                             <?php endif; ?>
                         </td>
                     </tr>

@@ -601,6 +601,9 @@ CREATE TABLE household_incentives (
     reward_type VARCHAR(80) NOT NULL,
     incentive_status ENUM('pending_review', 'approved', 'issued', 'rejected', 'cancelled') NOT NULL DEFAULT 'pending_review',
     approved_by INT UNSIGNED NULL,
+    issued_by INT UNSIGNED NULL,
+    issued_at DATETIME NULL,
+    issuance_reference VARCHAR(120) NULL,
     notes VARCHAR(255) NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -609,7 +612,8 @@ CREATE TABLE household_incentives (
     CONSTRAINT fk_hi_programme FOREIGN KEY (programme_id) REFERENCES incentive_programmes(programme_id) ON DELETE RESTRICT,
     CONSTRAINT fk_hi_collection FOREIGN KEY (related_collection_id) REFERENCES collections(collection_id) ON DELETE RESTRICT,
     CONSTRAINT fk_hi_delivery FOREIGN KEY (related_delivery_id) REFERENCES deliveries(delivery_id) ON DELETE RESTRICT,
-    CONSTRAINT fk_hi_approved_by FOREIGN KEY (approved_by) REFERENCES users(user_id) ON DELETE RESTRICT
+    CONSTRAINT fk_hi_approved_by FOREIGN KEY (approved_by) REFERENCES users(user_id) ON DELETE RESTRICT,
+    CONSTRAINT fk_hi_issued_by FOREIGN KEY (issued_by) REFERENCES users(user_id) ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE correction_requests (

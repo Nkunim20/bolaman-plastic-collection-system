@@ -31,7 +31,7 @@ $navItems = [
     ['label' => 'Inventory & Transfers', 'href' => '/inventory', 'icon' => 'box', 'roles' => ['aggregator','head_of_operations','admin']],
     ['label' => 'Incoming Transfers', 'href' => '/plant/transfers', 'icon' => 'truck', 'roles' => ['recycling_plant']],
     ['label' => 'Categories & Rates', 'href' => '/pricing', 'icon' => 'tag', 'roles' => ['head_of_operations','admin','finance','aggregator','collector']],
-    ['label' => 'Collector Payments', 'href' => '/finance/payments', 'icon' => 'wallet', 'roles' => ['finance','head_of_operations','admin']],
+    ['label' => 'Payments & Incentives', 'href' => '/finance/payments', 'icon' => 'wallet', 'roles' => ['finance','head_of_operations','admin']],
     ['label' => 'Requests & Scheduling', 'href' => '/ops/requests', 'icon' => 'request', 'roles' => ['head_of_operations','admin']],
     ['label' => 'Points & Fleet Setup', 'href' => '/ops/facilities', 'icon' => 'truck', 'roles' => ['head_of_operations','admin']],
     ['label' => 'Disputes & Corrections', 'href' => '/ops/disputes', 'icon' => 'flag', 'roles' => ['head_of_operations','admin']],
@@ -65,14 +65,14 @@ $roleHelp = [
         'If received weight differs from declared dispatched weight, document the reason so Bolaman Operations can review it.',
     ],
     'finance' => [
-        'Review verified unpaid delivery items and select one or more items for a collector to record a payment.',
+        'Record incoming recycling plant settlements and disburse collector payments for verified unpaid delivery items.',
+        'Issue Operations-approved household incentive rewards under Payments & Incentives with an issuance reference.',
         'The system blocks double payments automatically and requires maker-checker approval for payment adjustments.',
-        'Use Reports & Traceability to export full payment and movement logs to CSV.',
     ],
     'head_of_operations' => [
         'Assign available collectors to pending household requests and manage schedules under Requests & Scheduling.',
-        'Publish approved GHS plastic purchase rates under Categories & Rates without altering historical calculations.',
-        'Create operational accounts (collectors, aggregators, plants, finance) under User Accounts and review disputes/corrections.',
+        'Publish approved GHS plastic purchase & plant sale rates under Categories & Rates without altering historical records.',
+        'Approve qualifying household incentives under Incentive Programmes so Finance Staff can issue them.',
     ],
     'admin' => [
         'Manage all user roles, create Admin or Head of Operations accounts, and adjust RBAC permissions.',

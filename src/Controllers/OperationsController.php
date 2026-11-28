@@ -277,16 +277,7 @@ class OperationsController
         $programmes = Database::fetchAll(
             'SELECT ip.*, u.full_name AS created_by_name FROM incentive_programmes ip LEFT JOIN users u ON u.user_id = ip.created_by ORDER BY ip.programme_id DESC'
         );
-        $transactions = Database::fetchAll(
-            'SELECT hi.*, hu.full_name AS household_name, ip.programme_name, col.collection_reference, d.delivery_reference
-             FROM household_incentives hi
-             INNER JOIN households h ON h.household_id = hi.household_id
-             INNER JOIN users hu ON hu.user_id = h.user_id
-             INNER JOIN incentive_programmes ip ON ip.programme_id = hi.programme_id
-             LEFT JOIN collections col ON col.collection_id = hi.related_collection_id
-             LEFT JOIN deliveries d ON d.delivery_id = hi.related_delivery_id
-             ORDER BY hi.created_at DESC LIMIT 40'
-        );
+        $transactions = IncentiveService::getTransactions(null, 50);
 
         Response::render('modules/ops_incentives', [
             'pageTitle'    => 'Incentive Programmes & Approvals',
@@ -323,8 +314,11 @@ class OperationsController
     {
         $user = RBAC::requireRole(['head_of_operations', 'admin']);
         try {
-            IncentiveService::reviewHouseholdIncentive($user, (int) $params['id'], (string) $request->post('decision', 'approved'));
-            Auth::flash('success', 'Household incentive transaction updated.');
+            $decision = (string) $request->post('decision', 'approved');
+            IncentiveService::reviewHouseholdIncentive($user, (int) $params['id'], $decision);
+            Auth::flash('success', $decision === 'approved'
+                ? 'Household incentive approved and forwarded to Finance Staff for issuance.'
+                : 'Household incentive rejected and audited.');
         } catch (Throwable $e) {
             Auth::flash('danger', $e->getMessage());
         }

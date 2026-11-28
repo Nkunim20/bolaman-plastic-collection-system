@@ -85,6 +85,34 @@
 
 <section class="card mt-16">
     <div class="card-header">
+        <h3>Approved Household Incentives Awaiting Issuance (<?= count($approvedIncentives ?? []) ?>)</h3>
+        <a href="/finance/payments#household-incentives" class="link-sm">Issue Rewards →</a>
+    </div>
+    <?php if (empty($approvedIncentives)): ?>
+        <div class="empty-state">No Operations-approved household incentives are currently awaiting Finance issuance.</div>
+    <?php else: ?>
+        <div class="table-responsive">
+            <table class="table table-compact">
+                <thead><tr><th>Household</th><th>Programme</th><th>Delivery Ref</th><th>Reward</th><th>Approved By</th><th>Action</th></tr></thead>
+                <tbody>
+                <?php foreach (array_slice($approvedIncentives, 0, 6) as $hi): ?>
+                    <tr>
+                        <td><strong><?= e($hi['household_name']) ?></strong></td>
+                        <td><?= e($hi['programme_name']) ?></td>
+                        <td><?= e($hi['delivery_reference'] ?: '—') ?></td>
+                        <td><strong><?= number_format((float) $hi['amount_or_points'], 2) ?> <?= e($hi['reward_type']) ?></strong></td>
+                        <td><?= e($hi['approved_by_name'] ?: 'Operations') ?></td>
+                        <td><a href="/finance/payments#household-incentives" class="btn btn-primary btn-sm">Issue</a></td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    <?php endif; ?>
+</section>
+
+<section class="card mt-16">
+    <div class="card-header">
         <h3>Recent Collector Payments</h3>
         <a href="/finance/payments" class="link-sm">Full Ledger →</a>
     </div>

@@ -89,6 +89,7 @@ $router->get('/finance/payments', [FinanceController::class, 'payments']);
 $router->post('/finance/payments', [FinanceController::class, 'recordPayment']);
 $router->post('/finance/payments/{id}/status', [FinanceController::class, 'updateStatus']);
 $router->post('/finance/plant-invoices/{id}/pay', [FinanceController::class, 'recordPlantPayment']);
+$router->post('/finance/incentives/{id}/issue', [FinanceController::class, 'issueHouseholdIncentive']);
 $router->get('/payments/{id}', [FinanceController::class, 'viewPayment']);
 $router->post('/disputes/{id}/resolve', [FinanceController::class, 'resolveDispute']);
 

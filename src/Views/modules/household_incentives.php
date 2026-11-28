@@ -33,7 +33,7 @@
     <?php else: ?>
         <div class="table-responsive">
             <table class="table">
-                <thead><tr><th>Date</th><th>Programme</th><th>Delivery / Collection Ref</th><th>Reward</th><th>Status</th><th>Notes</th></tr></thead>
+                <thead><tr><th>Date</th><th>Programme</th><th>Delivery / Collection Ref</th><th>Reward</th><th>Status</th><th>Issuance Ref &amp; Notes</th></tr></thead>
                 <tbody>
                 <?php foreach ($transactions as $t): ?>
                     <tr>
@@ -41,8 +41,23 @@
                         <td><?= e($t['programme_name']) ?></td>
                         <td><?= e($t['delivery_reference'] ?: ($t['collection_reference'] ?: '—')) ?></td>
                         <td><strong><?= number_format((float) $t['amount_or_points'], 2) ?> <?= e($t['reward_type']) ?></strong></td>
-                        <td><?= status_badge($t['incentive_status']) ?></td>
-                        <td><?= e($t['notes'] ?: '—') ?></td>
+                        <td>
+                            <?= status_badge($t['incentive_status']) ?>
+                            <?php if ($t['incentive_status'] === 'approved'): ?>
+                                <br><small class="text-muted">Awaiting Finance issuance</small>
+                            <?php endif; ?>
+                        </td>
+                        <td>
+                            <?php if (!empty($t['issuance_reference'])): ?>
+                                <strong class="text-success"><?= e($t['issuance_reference']) ?></strong>
+                                <?php if (!empty($t['issued_at'])): ?><br><small class="text-muted">Issued <?= format_date($t['issued_at']) ?></small><?php endif; ?>
+                            <?php endif; ?>
+                            <?php if (!empty($t['notes'])): ?>
+                                <?= !empty($t['issuance_reference']) ? '<br>' : '' ?><small><?= e($t['notes']) ?></small>
+                            <?php elseif (empty($t['issuance_reference'])): ?>
+                                —
+                            <?php endif; ?>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
                 </tbody>

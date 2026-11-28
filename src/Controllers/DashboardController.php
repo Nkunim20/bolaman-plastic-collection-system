@@ -291,6 +291,7 @@ class DashboardController
     private function financeDashboard(array $user, array $notifications): void
     {
         $summary = ReportService::getFinancialSummary();
+        $approvedIncentives = \App\Services\IncentiveService::getTransactions(['approved'], 15);
         $openDisputes = Database::fetchAll(
             'SELECT pd.*, u.full_name AS raised_by_name, p.payment_reference, d.delivery_reference
              FROM payment_disputes pd
@@ -302,10 +303,11 @@ class DashboardController
         );
 
         Response::render('dashboards/finance', [
-            'pageTitle'     => 'Finance Dashboard',
-            'summary'       => $summary,
-            'openDisputes'  => $openDisputes,
-            'notifications' => $notifications,
+            'pageTitle'          => 'Finance Dashboard',
+            'summary'            => $summary,
+            'approvedIncentives' => $approvedIncentives,
+            'openDisputes'       => $openDisputes,
+            'notifications'      => $notifications,
         ]);
     }
 

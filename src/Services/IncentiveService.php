@@ -148,18 +148,62 @@ class IncentiveService
         );
     }
 
+    public static function getTransactions(?array $statuses = null, int $limit = 60): array
+    {
+        $where = '';
+        $params = [];
+        if (!empty($statuses)) {
+            $ph = implode(',', array_fill(0, count($statuses), '?'));
+            $where = "WHERE hi.incentive_status IN ({$ph})";
+            $params = $statuses;
+        }
+
+        return Database::fetchAll(
+            "SELECT hi.*, hu.full_name AS household_name, hu.phone AS household_phone,
+                    ip.programme_name, col.collection_reference, d.delivery_reference,
+                    app.full_name AS approved_by_name, iss.full_name AS issued_by_name
+             FROM household_incentives hi
+             INNER JOIN households h ON h.household_id = hi.household_id
+             INNER JOIN users hu ON hu.user_id = h.user_id
+             INNER JOIN incentive_programmes ip ON ip.programme_id = hi.programme_id
+             LEFT JOIN collections col ON col.collection_id = hi.related_collection_id
+             LEFT JOIN deliveries d ON d.delivery_id = hi.related_delivery_id
+             LEFT JOIN users app ON app.user_id = hi.approved_by
+             LEFT JOIN users iss ON iss.user_id = hi.issued_by
+             {$where}
+             ORDER BY FIELD(hi.incentive_status, 'pending_review', 'approved', 'issued', 'rejected', 'cancelled'), hi.created_at DESC
+             LIMIT " . (int) $limit,
+            $params
+        );
+    }
+
+    /**
+     * Stage 1 (Operations / Admin): Approve or Reject a pending household incentive.
+     * Approved incentives are forwarded to Finance Staff for issuance.
+     */
     public static function reviewHouseholdIncentive(array $actor, int $incentiveId, string $decision): void
     {
         if (!RBAC::hasPermission('incentives.manage', $actor)) {
-            throw new AccessDeniedException('Not authorized to review household incentive transactions.');
+            throw new AccessDeniedException('Not authorized to approve or reject household incentives.');
         }
-        if (!in_array($decision, ['approved', 'issued', 'rejected', 'cancelled'], true)) {
-            throw new RuntimeException('Invalid incentive decision.');
+        if (!in_array($decision, ['approved', 'rejected'], true)) {
+            throw new RuntimeException('Operations review only permits approving or rejecting pending incentives. Finance Staff issue approved rewards.');
         }
 
-        $row = Database::fetch('SELECT * FROM household_incentives WHERE incentive_id = ?', [$incentiveId]);
+        $row = Database::fetch(
+            'SELECT hi.*, hu.full_name AS household_name, hu.user_id AS household_user_id, ip.programme_name
+             FROM household_incentives hi
+             INNER JOIN households h ON h.household_id = hi.household_id
+             INNER JOIN users hu ON hu.user_id = h.user_id
+             INNER JOIN incentive_programmes ip ON ip.programme_id = hi.programme_id
+             WHERE hi.incentive_id = ?',
+            [$incentiveId]
+        );
         if (!$row) {
             throw new RuntimeException('Household incentive record not found.');
+        }
+        if ($row['incentive_status'] !== 'pending_review') {
+            throw new RuntimeException('Only incentives in Pending Review status can be approved or rejected.');
         }
 
         Database::execute(
@@ -171,15 +215,111 @@ class IncentiveService
             'incentive_status' => $row['incentive_status'],
         ], [
             'incentive_status' => $decision,
+            'approved_by'      => (int) $actor['user_id'],
         ]);
 
-        $hhUserId = (int) Database::fetchColumn('SELECT user_id FROM households WHERE household_id = ?', [$row['household_id']]);
+        $hhUserId = (int) $row['household_user_id'];
         if ($hhUserId) {
+            $msg = $decision === 'approved'
+                ? sprintf('Your incentive reward of %.2f %s (%s) has been approved by Operations and forwarded to Finance for issuance.', (float) $row['amount_or_points'], $row['reward_type'], $row['programme_name'])
+                : sprintf('Your pending incentive reward of %.2f %s (%s) was rejected during Operations review.', (float) $row['amount_or_points'], $row['reward_type'], $row['programme_name']);
+
             NotificationService::notify(
                 $hhUserId,
                 'Incentive Reward ' . ucfirst($decision),
-                sprintf('Your incentive reward of %.2f %s has been %s.', (float) $row['amount_or_points'], $row['reward_type'], $decision),
-                in_array($decision, ['approved', 'issued'], true) ? 'success' : 'warning',
+                $msg,
+                $decision === 'approved' ? 'success' : 'warning',
+                'household_incentive',
+                $incentiveId
+            );
+        }
+
+        if ($decision === 'approved') {
+            NotificationService::notifyRole(
+                'finance',
+                'Household Incentive Approved for Issuance',
+                sprintf(
+                    'Operations approved %.2f %s for %s (%s). Please issue this reward under Finance Payments.',
+                    (float) $row['amount_or_points'],
+                    $row['reward_type'],
+                    $row['household_name'],
+                    $row['programme_name']
+                ),
+                'info',
+                'household_incentive',
+                $incentiveId
+            );
+        }
+    }
+
+    /**
+     * Stage 2 (Finance Staff): Issue an Operations-approved household incentive.
+     */
+    public static function issueHouseholdIncentive(array $actor, int $incentiveId, string $issuanceReference = '', string $issuanceNotes = ''): void
+    {
+        if (($actor['role_name'] ?? '') !== 'finance') {
+            throw new AccessDeniedException('Only authorized Finance Staff can issue approved household incentives.');
+        }
+
+        $row = Database::fetch(
+            'SELECT hi.*, hu.full_name AS household_name, hu.user_id AS household_user_id, ip.programme_name
+             FROM household_incentives hi
+             INNER JOIN households h ON h.household_id = hi.household_id
+             INNER JOIN users hu ON hu.user_id = h.user_id
+             INNER JOIN incentive_programmes ip ON ip.programme_id = hi.programme_id
+             WHERE hi.incentive_id = ?',
+            [$incentiveId]
+        );
+        if (!$row) {
+            throw new RuntimeException('Household incentive record not found.');
+        }
+        if ($row['incentive_status'] !== 'approved') {
+            throw new RuntimeException('Only Operations-approved incentives can be issued by Finance (current status: ' . str_replace('_', ' ', $row['incentive_status']) . ').');
+        }
+
+        $ref = trim($issuanceReference);
+        if ($ref === '') {
+            $ref = 'INC-' . date('Ymd') . '-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 6));
+        }
+        $extraNote = trim($issuanceNotes);
+        $combinedNotes = trim((string) ($row['notes'] ?? ''));
+        if ($extraNote !== '') {
+            $combinedNotes = $combinedNotes !== '' ? $combinedNotes . ' | Finance: ' . $extraNote : 'Finance: ' . $extraNote;
+        }
+        $combinedNotes = mb_substr($combinedNotes, 0, 255);
+
+        Database::execute(
+            'UPDATE household_incentives
+             SET incentive_status = "issued",
+                 issued_by = ?,
+                 issued_at = NOW(),
+                 issuance_reference = ?,
+                 notes = ?
+             WHERE incentive_id = ?',
+            [(int) $actor['user_id'], $ref, $combinedNotes ?: null, $incentiveId]
+        );
+
+        AuditService::log((int) $actor['user_id'], 'household_incentive_issued', 'household_incentive', $incentiveId, [
+            'incentive_status' => 'approved',
+        ], [
+            'incentive_status'   => 'issued',
+            'issued_by'          => (int) $actor['user_id'],
+            'issuance_reference' => $ref,
+        ]);
+
+        $hhUserId = (int) $row['household_user_id'];
+        if ($hhUserId) {
+            NotificationService::notify(
+                $hhUserId,
+                'Incentive Reward Issued',
+                sprintf(
+                    'Finance has issued your reward of %.2f %s (%s). Reference: %s.',
+                    (float) $row['amount_or_points'],
+                    $row['reward_type'],
+                    $row['programme_name'],
+                    $ref
+                ),
+                'success',
                 'household_incentive',
                 $incentiveId
             );

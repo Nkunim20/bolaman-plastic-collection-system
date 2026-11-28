@@ -205,6 +205,53 @@
     <?php endif; ?>
 </section>
 
+<section class="card mb-16" id="household-incentives">
+    <div class="card-header">
+        <h3>Household Incentives Approved for Issuance (Operations → Finance)</h3>
+        <?php if (!empty($pendingIssueCount)): ?>
+            <span class="badge badge-warning"><?= (int) $pendingIssueCount ?> Awaiting Issuance</span>
+        <?php else: ?>
+            <span class="badge badge-success">All Approved Rewards Issued</span>
+        <?php endif; ?>
+    </div>
+    <p class="text-muted mb-12">Head of Operations / Admin approves qualifying household rewards first. Authorized Finance Staff record the issuance reference and mark each approved reward as <strong>Issued</strong> here.</p>
+    <?php if (empty($householdIncentives)): ?>
+        <div class="empty-state">No Operations-approved household incentives awaiting issuance yet.</div>
+    <?php else: ?>
+        <div class="table-responsive">
+            <table class="table table-compact">
+                <thead><tr><th>Household</th><th>Programme &amp; Delivery</th><th>Reward</th><th>Approved By</th><th>Status</th><th>Finance Issuance</th></tr></thead>
+                <tbody>
+                <?php foreach ($householdIncentives as $hi): ?>
+                    <tr>
+                        <td><strong><?= e($hi['household_name']) ?></strong><br><small class="text-muted"><?= e($hi['household_phone'] ?: '—') ?></small></td>
+                        <td><?= e($hi['programme_name']) ?><br><small class="text-muted"><?= e($hi['delivery_reference'] ?: '—') ?></small></td>
+                        <td><strong><?= number_format((float) $hi['amount_or_points'], 2) ?> <?= e($hi['reward_type']) ?></strong></td>
+                        <td><?= e($hi['approved_by_name'] ?: 'Operations') ?></td>
+                        <td><?= status_badge($hi['incentive_status']) ?></td>
+                        <td>
+                            <?php if ($canRecord && $hi['incentive_status'] === 'approved'): ?>
+                                <form method="post" action="/finance/incentives/<?= (int) $hi['incentive_id'] ?>/issue" class="inline-form">
+                                    <?= csrf_field() ?>
+                                    <input type="text" name="issuance_reference" placeholder="Voucher / MoMo Ref (auto if blank)" style="width:170px">
+                                    <input type="text" name="issuance_notes" placeholder="Issuance note (optional)" style="width:140px">
+                                    <button type="submit" class="btn btn-primary btn-sm" data-confirm="Mark this approved incentive for <?= e($hi['household_name']) ?> as Issued?">Mark Issued</button>
+                                </form>
+                            <?php elseif ($hi['incentive_status'] === 'issued'): ?>
+                                <strong class="text-success"><?= e($hi['issuance_reference'] ?: 'Issued') ?></strong><br>
+                                <small class="text-muted">By <?= e($hi['issued_by_name'] ?: 'Finance') ?><?= !empty($hi['issued_at']) ? ' · ' . format_datetime($hi['issued_at']) : '' ?></small>
+                            <?php else: ?>
+                                <small class="text-muted">Finance Staff only</small>
+                            <?php endif; ?>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    <?php endif; ?>
+</section>
+
 <section class="card">
     <div class="card-header"><h3>Payment, Rate &amp; Weight Disputes (<?= count($disputes) ?>)</h3></div>
     <?php if (empty($disputes)): ?>

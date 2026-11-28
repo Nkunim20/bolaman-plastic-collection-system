@@ -365,6 +365,45 @@ assertThrows(\RuntimeException::class, function () use ($aggregator, $batchRes) 
     ]);
 }, 'Scenario 22b: Over-dispatch exceeding remaining batch inventory (3.00 kg) prevented');
 
+// Scenario 23: Split Household Incentive Control (Operations approves -> Finance issues)
+$progId = \App\Services\IncentiveService::createProgramme($ops, [
+    'programme_name'    => 'Clean Plastic Loyalty ' . $suffix,
+    'description'       => 'Earn 2 Green Points per verified kg.',
+    'reward_type_label' => 'Green Points',
+    'programme_status'  => 'active',
+    'calculation_mode'  => 'per_verified_kg',
+    'reward_rate'       => 2.0,
+    'min_verified_kg'   => 5.0,
+]);
+\App\Services\IncentiveService::evaluateForVerifiedDelivery($delRes['delivery_id'], (int) $household1['household_id'], (int) $colProg['collection_id'], 15.0);
+$incRow = Database::fetch('SELECT * FROM household_incentives WHERE programme_id = ? ORDER BY incentive_id DESC LIMIT 1', [$progId]);
+assertTrue($incRow && $incRow['incentive_status'] === 'pending_review' && abs((float) $incRow['amount_or_points'] - 30.0) < 0.01, 'Scenario 23a: Active incentive programme created pending_review reward (30.00 Green Points)');
+
+// Ops cannot jump directly to issued, and Finance cannot issue before Ops approval
+assertThrows(\RuntimeException::class, function () use ($ops, $incRow) {
+    \App\Services\IncentiveService::reviewHouseholdIncentive($ops, (int) $incRow['incentive_id'], 'issued');
+}, 'Scenario 23b: Head of Operations blocked from bypassing Finance to issue directly');
+
+assertThrows(\RuntimeException::class, function () use ($finance, $incRow) {
+    \App\Services\IncentiveService::issueHouseholdIncentive($finance, (int) $incRow['incentive_id'], 'VCH-EARLY');
+}, 'Scenario 23c: Finance blocked from issuing an incentive before Operations approves it');
+
+// Stage 1: Ops approves -> Stage 2: Ops blocked from issuing -> Finance issues cleanly
+\App\Services\IncentiveService::reviewHouseholdIncentive($ops, (int) $incRow['incentive_id'], 'approved');
+assertThrows(AccessDeniedException::class, function () use ($ops, $incRow) {
+    \App\Services\IncentiveService::issueHouseholdIncentive($ops, (int) $incRow['incentive_id'], 'VCH-OPS');
+}, 'Scenario 23d: Operations role denied Finance-only issuance endpoint');
+
+\App\Services\IncentiveService::issueHouseholdIncentive($finance, (int) $incRow['incentive_id'], 'VCH-' . $suffix, 'Sent via MoMo voucher');
+$incAfter = Database::fetch('SELECT * FROM household_incentives WHERE incentive_id = ?', [(int) $incRow['incentive_id']]);
+assertTrue(
+    $incAfter['incentive_status'] === 'issued'
+    && (int) $incAfter['approved_by'] === (int) $ops['user_id']
+    && (int) $incAfter['issued_by'] === (int) $finance['user_id']
+    && $incAfter['issuance_reference'] === 'VCH-' . $suffix,
+    'Scenario 23e: Split workflow verified (Ops approved -> Finance issued with reference VCH-' . $suffix . ')'
+);
+
 // Verify Admin backup creation works cleanly
 $bk = BackupService::createSqlBackup($admin, 'Automated verification snapshot');
 assertTrue($bk['size'] > 1000, 'Admin Backup: SQL dump created cleanly (' . round($bk['size'] / 1024, 1) . ' KB)');

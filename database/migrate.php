@@ -186,5 +186,18 @@ if (!$hasInv1 && $rcp1) {
     }
 }
 
+// 8. Split incentive approval (Operations) & issuance (Finance) audit columns on household_incentives
+$hiCols = $pdo->query('SHOW COLUMNS FROM household_incentives')->fetchAll(PDO::FETCH_COLUMN);
+if (!in_array('issued_by', $hiCols, true)) {
+    $pdo->exec(
+        "ALTER TABLE household_incentives
+         ADD COLUMN issued_by INT UNSIGNED NULL AFTER approved_by,
+         ADD COLUMN issued_at DATETIME NULL AFTER issued_by,
+         ADD COLUMN issuance_reference VARCHAR(120) NULL AFTER issued_at,
+         ADD CONSTRAINT fk_hi_issued_by FOREIGN KEY (issued_by) REFERENCES users(user_id) ON DELETE RESTRICT"
+    );
+    echo "[OK] Added issued_by, issued_at, and issuance_reference columns to household_incentives.\n";
+}
+
 $totalUsers = (int) Database::fetchColumn('SELECT COUNT(*) FROM users');
 echo "[OK] Live database migration complete. Total users in bolaman_plastic_db: {$totalUsers}\n";

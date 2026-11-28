@@ -9,6 +9,7 @@ use App\Core\RBAC;
 use App\Core\Request;
 use App\Core\Response;
 use App\Services\DisputeCorrectionService;
+use App\Services\IncentiveService;
 use App\Services\PaymentService;
 use App\Services\ReportService;
 use Throwable;
@@ -40,14 +41,19 @@ class FinanceController
              ORDER BY FIELD(pd.dispute_status, "open","under_review","resolved","rejected"), pd.created_at DESC'
         );
 
+        $householdIncentives = IncentiveService::getTransactions(['approved', 'issued'], 50);
+        $pendingIssueCount = count(array_filter($householdIncentives, static fn($i) => $i['incentive_status'] === 'approved'));
+
         Response::render('modules/finance_payments', [
-            'pageTitle'      => 'Collector Payments & Financial Control',
-            'summary'        => $summary,
-            'collectors'     => $collectors,
-            'paymentMethods' => $paymentMethods,
-            'disputes'       => $disputes,
-            'filters'        => $filters,
-            'canRecord'      => $canRecord,
+            'pageTitle'           => 'Payments & Incentive Issuance',
+            'summary'             => $summary,
+            'collectors'          => $collectors,
+            'paymentMethods'      => $paymentMethods,
+            'disputes'            => $disputes,
+            'householdIncentives' => $householdIncentives,
+            'pendingIssueCount'   => $pendingIssueCount,
+            'filters'             => $filters,
+            'canRecord'           => $canRecord,
         ]);
     }
 
@@ -164,5 +170,22 @@ class FinanceController
             Auth::flash('danger', $e->getMessage());
         }
         Response::redirect('/finance/payments');
+    }
+
+    public function issueHouseholdIncentive(Request $request, array $params): void
+    {
+        $user = RBAC::requireRole('finance', 'Only authorized Finance Staff can issue approved household incentives.');
+        try {
+            IncentiveService::issueHouseholdIncentive(
+                $user,
+                (int) $params['id'],
+                (string) $request->post('issuance_reference', ''),
+                (string) $request->post('issuance_notes', '')
+            );
+            Auth::flash('success', 'Approved household incentive marked as issued and household notified.');
+        } catch (Throwable $e) {
+            Auth::flash('danger', $e->getMessage());
+        }
+        Response::redirect('/finance/payments#household-incentives');
     }
 }
