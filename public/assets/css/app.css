@@ -371,11 +371,15 @@ kbd {
 .search-box {
     position: relative; max-width: 300px; width: 100%;
 }
-.search-box input {
-    padding-left: 34px; background: var(--bg-subtle); border-radius: 9px;
+.search-box input,
+.search-box input[type="text"],
+.search-box input[type="search"] {
+    padding-left: 38px;
+    background: var(--bg-subtle);
+    border-radius: 9px;
 }
 .search-box svg {
-    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
     width: 16px; height: 16px; color: var(--text-muted); pointer-events: none;
 }
 
@@ -442,7 +446,7 @@ kbd {
 .field-hint { font-size: 0.78rem; color: var(--text-muted); }
 .field-error-msg { font-size: 0.8rem; color: var(--rose-600); font-weight: 600; }
 
-input[type="text"], input[type="email"], input[type="password"], input[type="tel"],
+input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="tel"],
 input[type="date"], input[type="datetime-local"], input[type="number"], select, textarea {
     width: 100%; padding: 9.5px 12px; border: 1.5px solid #c9d8cf; border-radius: 9px;
     font-family: inherit; font-size: 0.92rem; color: var(--text-main); background: #fff;
@@ -735,7 +739,7 @@ input:disabled { background: #f1f5f2; color: var(--text-muted); cursor: not-allo
     .table td .inline-form select,
     .table td .inline-form button { width: 100% !important; min-width: 0 !important; }
     .btn { min-height: 38px; }
-    input[type="text"], input[type="email"], input[type="password"], input[type="tel"],
+    input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="tel"],
     input[type="date"], input[type="datetime-local"], input[type="number"], select, textarea {
         font-size: 16px; min-height: 40px;
     }
